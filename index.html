@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hong Kong, Desi Style Mein! — Indian Desi Hk</title>
+<meta name="description" content="Visa se veg khane tak — Indian travellers ke liye Hong Kong guide, simple Hindi mein.">
+<style>
+* { box-sizing: border-box; }
+:root {
+  --bg: #0B0F1A; --bg2: #0F1626; --card: #151E31; --card2: #1A2540;
+  --text: #F1F5F9; --muted: #9AA7BD; --line: rgba(255,255,255,.09);
+  --saffron: #FF9933; --orange: #F97316; --green: #22C55E; --pink: #EC4899;
+  --cyan: #22D3EE; --violet: #8B5CF6; --gold: #FACC15;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+a { color: #FDA4AF; }
+img { display: block; max-width: 100%; }
+
+/* ---------- Hero ---------- */
+header.hero { position: relative; overflow: hidden; text-align: center; padding: 84px 20px 64px; background: #0B0F1A; }
+header.hero::before { content: ""; position: absolute; inset: 0; background: url("assets/hero-skyline.jpg") center/cover no-repeat; opacity: .5; }
+header.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,26,.55) 0%, rgba(11,15,26,.82) 62%, var(--bg) 100%); }
+.hero-glow { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; animation: floaty 9s ease-in-out infinite; }
+.hero-glow.g1 { width: 340px; height: 340px; left: -90px; top: -60px; background: radial-gradient(circle, #F97316, transparent 65%); }
+.hero-glow.g2 { width: 300px; height: 300px; right: -70px; bottom: -40px; background: radial-gradient(circle, #8B5CF6, transparent 65%); animation-delay: -4.5s; }
+@keyframes floaty { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-18px) scale(1.06); } }
+.hero-inner { position: relative; z-index: 2; }
+header.hero h1 { margin: 0 0 12px; font-size: 2.5rem; line-height: 1.15; background: linear-gradient(90deg, #FDE68A, #FF9933 30%, #F472B6 62%, #22D3EE); -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; background-size: 200% auto; }
+@keyframes shine { to { background-position: 200% center; } }
+header.hero p.lead { margin: 0 auto 10px; max-width: 660px; font-size: 1.15rem; color: #E2E8F0; }
+.hero-bullets { list-style: none; margin: 18px auto 24px; padding: 0; max-width: 560px; text-align: left; }
+.hero-bullets li { padding: 5px 0 5px 30px; position: relative; font-weight: 700; font-size: 1.02rem; }
+.hero-bullets li::before { content: "\2022"; position: absolute; left: 8px; top: 4px; font-size: 1.35rem; line-height: 1; color: #F97316; }
+.btn { display: inline-block; padding: 12px 22px; margin: 4px; border-radius: 999px; font-weight: 800; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+.btn:hover { transform: translateY(-3px) scale(1.02); filter: brightness(1.08); }
+.btn:active { transform: scale(.97); }
+.btn-light { background: #fff; color: #C2410C; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+.btn-dark { background: #1F2937; color: #fff; border: 1px solid rgba(255,255,255,.25); }
+.btn-buy { background: linear-gradient(135deg, #FF9933, #F97316 55%, #EC4899); color: #fff; box-shadow: 0 10px 26px rgba(249,115,22,.45); }
+.btn-klook { background: #FF5A00; color: #fff; }
+.btn-airalo { background: #0284C7; color: #fff; }
+.btn-ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+
+/* ---------- Sticky nav ---------- */
+nav { position: sticky; top: 0; z-index: 20; background: rgba(11,15,26,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 10px 16px; text-align: center; }
+nav a { margin: 0 10px; font-weight: 700; text-decoration: none; color: #E2E8F0; font-size: .95rem; transition: color .2s; }
+nav a:hover { color: var(--saffron); }
+nav a.nav-buy { color: #fff; background: linear-gradient(135deg, #FF9933, #EC4899); padding: 6px 14px; border-radius: 999px; }
+
+main { max-width: 920px; margin: 0 auto; padding: 28px 16px 48px; }
+section { margin-bottom: 52px; }
+h2.sec { font-size: 1.7rem; margin: 0 0 6px; background: linear-gradient(90deg, #FDE68A, #FF9933 35%, #F472B6 70%, #22D3EE); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sec-sub { color: var(--muted); margin: 0 0 20px; }
+.sec-bar { width: 64px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--saffron), var(--pink), var(--cyan)); margin-bottom: 22px; }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Guide cards ---------- */
+.guide { background: linear-gradient(160deg, var(--card2), #111A2E 70%); border: 1px solid var(--line); border-radius: 20px; margin: 22px 0; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); transition: transform .35s ease, box-shadow .35s ease; }
+.guide:hover { transform: translateY(-6px) perspective(900px) rotateX(1.2deg); box-shadow: 0 22px 44px rgba(0,0,0,.55), 0 0 0 1px rgba(255,153,51,.25), inset 0 1px 0 rgba(255,255,255,.08); }
+.g-photo { height: 210px; overflow: hidden; }
+.g-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+.guide:hover .g-photo img { transform: scale(1.06); }
+.g-head { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 14px 20px; background: linear-gradient(90deg, rgba(249,115,22,.20), rgba(139,92,246,.14) 55%, rgba(34,211,238,.12)); border-bottom: 1px solid var(--line); }
+.g-num { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.05rem; color: #fff; background: linear-gradient(135deg, #FF9933, #EC4899); box-shadow: 0 6px 16px rgba(249,115,22,.4); }
+.g-head h2 { flex: 1; margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.chip { flex: 0 0 auto; display: inline-block; background: rgba(255,153,51,.16); color: #FDBA74; border: 1px solid rgba(255,153,51,.35); font-size: .78rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+.g-body { padding: 20px 22px 24px; }
+.g-body p { color: #D7DEEA; }
+.guide h3 { margin: 18px 0 6px; font-size: 1.1rem; color: #FDBA74; }
+.guide ul { padding-left: 22px; color: #D7DEEA; }
+.guide li { margin: 4px 0; }
+.excerpt { color: var(--muted); font-style: italic; }
+.g-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.g-meta span { background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.28); color: #67E8F9; font-size: .82rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.video a { word-break: break-all; }
+.source { font-size: .85rem; color: #7C8AA5; }
+.klook { margin-top: 14px; }
+
+/* ---------- Buy Guides (star section) ---------- */
+#buy { background: linear-gradient(180deg, rgba(249,115,22,.08), rgba(139,92,246,.06) 60%, transparent); border: 1px solid rgba(255,153,51,.22); border-radius: 24px; padding: 28px 22px; box-shadow: 0 18px 44px rgba(0,0,0,.4); }
+.buy-why { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+.buy-why span { background: rgba(255,255,255,.06); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; font-size: .9rem; font-weight: 700; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+.card { background: linear-gradient(165deg, #1C2947, #121B30 75%); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 12px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); transition: transform .35s ease, box-shadow .35s ease; }
+.card:hover { transform: translateY(-8px) perspective(900px) rotateX(1.5deg); box-shadow: 0 24px 48px rgba(0,0,0,.55), 0 0 0 1px rgba(255,153,51,.3); }
+.card img { width: 100%; height: 180px; object-fit: cover; transition: transform .7s ease; }
+.card:hover img { transform: scale(1.06); }
+.card-body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+.card h3 { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.35; }
+.price { font-size: 1.6rem; font-weight: 900; background: linear-gradient(90deg, #FDE68A, #FF9933); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pages { color: var(--muted); font-size: .9rem; margin: 2px 0 8px; }
+.card p.desc { color: #D7DEEA; font-size: .95rem; flex: 1; }
+.card .btn { text-align: center; margin: 12px 0 0; }
+.store-link { text-align: center; margin-top: 18px; color: var(--muted); }
+.norefund { background: rgba(250,204,21,.1); border: 1px solid rgba(250,204,21,.35); color: #FDE68A; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: .92rem; margin: 0 0 18px; }
+.norefund-small { text-align: center; font-size: .82rem; color: #FDE68A; margin: 8px 0 0; }
+
+/* ---------- Klook ---------- */
+.k-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.k-card { background: linear-gradient(165deg, var(--card2), #111A2E); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(0,0,0,.4); transition: transform .35s ease, box-shadow .35s ease; }
+.k-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(255,90,0,.3); }
+.k-card img { width: 100%; height: 150px; object-fit: cover; transition: transform .7s ease; }
+.k-card:hover img { transform: scale(1.06); }
+.k-card .k-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+.k-card h3 { margin: 0 0 10px; font-size: 1.02rem; line-height: 1.35; flex: 1; }
+.k-card .btn { text-align: center; margin: 0; padding: 10px 16px; font-size: .95rem; }
+
+/* ---------- Updates ---------- */
+.update { display: flex; gap: 16px; background: linear-gradient(165deg, var(--card2), #111A2E); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 14px 0; box-shadow: 0 8px 22px rgba(0,0,0,.35); transition: transform .3s ease, box-shadow .3s ease; }
+.update:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,.45); }
+.update img { width: 120px; height: 110px; object-fit: cover; border-radius: 12px; flex: 0 0 auto; }
+.update h3 { margin: 4px 0 6px; font-size: 1.05rem; line-height: 1.35; }
+.update p { color: #D7DEEA; margin: 0 0 6px; }
+
+/* ---------- Floating Buy button ---------- */
+.fab-buy { position: fixed; right: 18px; bottom: 18px; z-index: 40; background: linear-gradient(135deg, #FF9933, #EC4899); color: #fff; font-weight: 900; text-decoration: none; padding: 14px 20px; border-radius: 999px; box-shadow: 0 12px 30px rgba(249,115,22,.55); animation: fabpulse 2.4s ease-in-out infinite; transition: transform .25s ease; }
+.fab-buy:hover { transform: translateY(-3px) scale(1.04); }
+@keyframes fabpulse { 0%,100% { box-shadow: 0 12px 30px rgba(249,115,22,.55), 0 0 0 0 rgba(249,115,22,.45); } 50% { box-shadow: 0 12px 30px rgba(249,115,22,.55), 0 0 0 12px rgba(249,115,22,0); } }
+
+footer { background: #0F1626; border-top: 1px solid var(--line); color: #9AA7BD; text-align: center; padding: 30px 16px; }
+.terms { font-size: 11px; opacity: .65; margin-top: 12px; }
+footer a { color: #FDBA74; }
+
+@media (max-width: 600px) {
+  header.hero { padding: 64px 16px 48px; }
+  header.hero h1 { font-size: 1.8rem; }
+  nav a { margin: 0 6px; font-size: .85rem; }
+  nav a.nav-buy { padding: 5px 10px; }
+  .g-photo { height: 180px; }
+  .g-head { min-height: 76px; padding: 12px 14px; }
+  .g-head h2 { font-size: 1.12rem; }
+  .chip { display: none; }
+  .g-body { padding: 16px 16px 20px; }
+  .update { flex-direction: column; }
+  .update img { width: 100%; height: 150px; }
+  .fab-buy { padding: 12px 16px; font-size: .92rem; }
+  h2.sec { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="hero-glow g1"></div>
+<div class="hero-glow g2"></div>
+<div class="hero-inner">
+<h1>Hong Kong, Desi Style Mein!</h1>
+<p class="lead">Visa se veg khane tak — Indian travellers ke liye sab kuch simple Hindi mein, bilkul dost wali language mein.</p>
+<ul class="hero-bullets">
+<li>Visa / PAR — Hong Kong aane se pehle kya chahiye</li>
+<li>MTR + Octopus — sheher mein aane-jaane ka sabse sasta tareeka</li>
+<li>Veg khana — pure veg aur Jain options, area-wise</li>
+<li>Hidden places — bheed se door, asli Hong Kong</li>
+<li>Budget tips — trip sasta kaise karein</li>
+</ul>
+<p>
+<a class="btn btn-buy" href="#buy">📕 Buy Guides — HK$59 se</a>
+<a class="btn btn-ghost" href="#guides">Free Guides padho</a>
+</p>
+<p>
+<a class="btn btn-light" href="https://www.instagram.com/indiandesihk" target="_blank" rel="noopener">Instagram — @indiandesihk</a>
+<a class="btn btn-dark" href="https://www.youtube.com/@IndianDesiHk" target="_blank" rel="noopener">YouTube — @IndianDesiHk</a>
+</p>
+</div>
+</header>
+<nav>
+<a href="#buy">Buy Guides</a>
+<a href="#guides">Guides</a>
+<a href="#book">Klook se Book Karo</a>
+<a href="#updates">Recent Updates</a>
+<a class="nav-buy" href="#buy">📕 Buy Now</a>
+</nav>
+<main>
+<section id="buy" class="reveal">
+<h2 class="sec">Buy Guides — PDF</h2>
+<div class="sec-bar"></div>
+<p class="sec-sub">Apni Hong Kong trip ki poori planning ek hi PDF mein — Hindi mein, step by step. Neeche se apna guide chuno aur turant download karo.</p>
+<div class="buy-why"><span>🇮🇳 Hindi mein likhe</span><span>📄 PDF — turant download</span><span>🗺️ 4 guides — trip planning se Disneyland tak</span></div>
+<div class="cards">
+<div class="card reveal"><img src="assets/hero-skyline.jpg" alt="Hong Kong skyline raat mein — Victoria Harbour"><div class="card-body"><h3>Hong Kong Guide for Indian Tourists — Hindi Mein</h3><p class="price">HK$59</p><p class="pages">14 pages &middot; PDF download</p><p class="desc">Visa/PAR, airport se sheher, MTR + Octopus, veg khana, hidden places, 3-day itinerary, budget aur checklist — poora guide ek hi PDF mein.</p><p><a class="btn btn-buy" href="https://payhip.com/b/EcPiJ" target="_blank" rel="noopener">Buy Now — HK$59</a></p></div></div>
+<div class="card reveal"><img src="assets/veg-thali.jpg" alt="Indian veg thali — dal, sabzi, roti aur chawal"><div class="card-body"><h3>Hong Kong Pure Veg &amp; Jain Food Guide — Hindi Mein</h3><p class="price">HK$59</p><p class="pages">11 pages &middot; PDF download</p><p class="desc">Jain vs vegan, order karne ke phrase cards, 17 verified restaurants, 7-Eleven aur supermarket veg options, budget aur checklist.</p><p><a class="btn btn-buy" href="https://payhip.com/b/fXodO" target="_blank" rel="noopener">Buy Now — HK$59</a></p></div></div>
+<div class="card reveal"><img src="assets/bus-nathan-road.jpg" alt="Hong Kong ki double-decker bus Nathan Road par"><div class="card-body"><h3>Hong Kong Budget Planner for Indians — Hindi Mein</h3><p class="price">HK$71</p><p class="pages">12 pages &middot; PDF download</p><p class="desc">Trip ka poora budget plan — kharcha kahan kitna, bachane ke tareeke aur ready-made planner.</p><p><a class="btn btn-buy" href="https://payhip.com/b/lkbco" target="_blank" rel="noopener">Buy Now — HK$71</a></p></div></div>
+<div class="card reveal"><img src="assets/disneyland.jpg" alt="Hong Kong Disneyland mein castle ke upar fireworks"><div class="card-body"><h3>Hong Kong for Indian Families — 4-Day Itinerary + Disneyland — Hindi Mein</h3><p class="price">HK$94</p><p class="pages">17 pages &middot; PDF download</p><p class="desc">4 din ka timed plan — Day 1 TST, Day 2 Disneyland, Day 3 Peak + Central, Day 4 Lantau — age-wise ride guide, stroller tips aur family budget.</p><p><a class="btn btn-buy" href="https://payhip.com/b/s0yF1" target="_blank" rel="noopener">Buy Now — HK$94</a></p></div></div>
+</div>
+<p class="store-link">Saare guides yahan bhi milenge: <a href="https://payhip.com/IndianDesiHk" target="_blank" rel="noopener">payhip.com/IndianDesiHk</a></p>
+</section>
+<section id="guides">
+<h2 class="sec">Hong Kong Guides — Hindi Mein</h2>
+<div class="sec-bar"></div>
+<p class="sec-sub">Har guide free hai — photo ke saath padho, video bhi dekho.</p>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/drone-show.jpg" alt="Victoria Harbour ke upar drone show — raat mein roshni se bana ferry ka shape"></div>
+<div class="g-head"><span class="g-num">01</span><h2>Hung Hom Drone Show — 26 Dec ki reel dekho, 30 Dec ko 5,000 drones!</h2><span class="chip">Ghoomna</span></div>
+<div class="g-body">
+<p class="excerpt">26 December ki drone show ki reel dekho — aur 30 December ko New Hung Hom Harbourfront par 5,000 drones ka show, raat 8 aur 9 baje, bilkul FREE.</p>
+<p>Shanivaar 26 December ki raat Victoria Harbour ke upar drone show hua — Hung Hom Promenade, Kerry Hotel ke saamne se bilkul FREE, lagbhag 15 minute ka. Uski reel yahin dekho:</p>
+<p class="video">🎥 Instagram reel: <a href="https://www.instagram.com/reel/DhbrW4pMfqV/" target="_blank" rel="noopener">https://www.instagram.com/reel/DhbrW4pMfqV/</a></p>
+<p class="video">🎥 YouTube Short: <a href="https://youtube.com/shorts/Oh69Z-0iSPA" target="_blank" rel="noopener">https://youtube.com/shorts/Oh69Z-0iSPA</a></p>
+<p>Agla bada show — 30 December, 5,000 drones</p>
+<p>Budhvaar 30 December ko New Hung Hom Harbourfront par Hong Kong ka pehla 5,000-drone show hoga — raat 8 baje aur 9 baje, dono lagbhag 15 minute ke, shore se free.</p>
+<p>Kahan se dekhein</p>
+<p>Hung Hom Ferry Pier ke paas wali public promenade, Kerry Hotel ke saamne — yahi se drones aur Hong Kong Island ki skyline ek hi frame mein dikhenge. MTR se Whampoa station aao, phir Kerry Hotel aur ferry pier ki taraf walk karo. Railing wali line par khade ho, lamp post se thoda peeche, taaki frame mein roshni na aaye.</p>
+<p>Kab pahuncho</p>
+<p>7:15 tak pahuncho — front wali railing jagah pehle bhar jaati hai. 7:30 tak apni jagah set kar lo, aur 8:15 se pehle phone taiyaar rakho.</p>
+<p>Thand ka dhyaan rakho</p>
+<p>Raat ko 12°C ke aas-paas aur tez uttar hawa — lagbhag 26 km/h, gusts 53 km/h tak. Khule waterfront par ye hawa hi asli thand hai. Warm jacket, cap aur gloves pehen ke aao, aur power bank saath rakho — thand mein battery jaldi khatm hoti hai.</p>
+<p>Zaroori: weather check</p>
+<p>Harbour drone show weather par depend karta hai — cancel hone ki khabar aam taur par shaam 5 baje tak aati hai. Nikalne se pehle organiser ka update zaroor check karo.</p>
+<p class="source">Source: <a href="https://www.dimsumdaily.hk/hong-kong-to-host-record-5000-drone-shows-at-new-hung-hom-harbourfront-to-ring-in-2027/" target="_blank" rel="noopener">Dim Sum Daily</a></p>
+<div class="g-meta"><span>🎥 Free guide</span><span>📱 Reel + Short</span><span>🆓 FREE show</span></div>
+</div>
+</article>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/airport-arrivals.jpg" alt="Hong Kong International Airport arrivals hall"></div>
+<div class="g-head"><span class="g-num">02</span><h2>Hong Kong Visa: Indians ke liye PAR wala poora sach</h2><span class="chip">Visa</span></div>
+<div class="g-body">
+<p class="excerpt">Visa-free entry hai, lekin bina PAR ke flight board nahi hogi. 5 minute mein free registration kaise karein — step by step.</p>
+<p>Sabse pehle ye samajh lo: Indian passport par Hong Kong visa-free hai, lekin ek shart ke saath — jaane se pehle online PAR (Pre-arrival Registration) karna compulsory hai. Bina successful PAR ke airline aapko board hi nahi karne degi.</p>
+<h3>PAR ki main baatein</h3>
+<ul>
+<li>PAR bilkul FREE hai, sirf official GovHK website se karo — kisi agent ko paise mat do</li>
+<li>Passport kam se kam 6 mahine valid hona chahiye</li>
+<li>Ek visit mein maximum 14 din ruk sakte ho</li>
+<li>PAR 6 mahine valid rehta hai, usme multiple visits kar sakte ho</li>
+<li>Result turant milta hai, aur notification slip ko A4 paper par print karke passport ke saath rakho</li>
+</ul>
+<h3>Kab visa lagega?</h3>
+<p>Agar 14 din se zyada rukna hai, ya kaam/padhai ke liye jaana hai, toh PAR nahi chalega — proper visa apply karna padega, jisme aam taur par 4 hafte lagte hain. Isliye flight ki non-refundable ticket lene se PEHLE PAR kar lo.</p>
+<h3>Desi tip</h3>
+<p>PAR form mein naam, passport number sab kuch bilkul passport jaisa likho — ek spelling ki galti bhi entry rok sakti hai. Aur haan, return ticket aur hotel booking ka print/screenshot phone mein rakho, immigration par kabhi kabhi pooch lete hain.</p>
+<p class="video">🎥 Video mein dekho: <a href="https://youtube.com/shorts/r-o1N42Bvaw" target="_blank" rel="noopener">https://youtube.com/shorts/r-o1N42Bvaw</a></p>
+<p class="source">Source: <a href="https://www.immd.gov.hk/pdforms/ID(E)1023.pdf" target="_blank" rel="noopener">Hong Kong Immigration Department</a></p>
+<div class="g-meta"><span>🎥 Free guide</span><span>📱 Short video</span><span>🆓 PAR free hai</span></div>
+</div>
+</article>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/bus-nathan-road.jpg" alt="Hong Kong ki double-decker KMB bus Nathan Road, Mong Kok mein"></div>
+<div class="g-head"><span class="g-num">03</span><h2>Airport se sheher sirf HK$34.6 mein — A21 bus saver</h2><span class="chip">Transport</span></div>
+<div class="g-body">
+<p class="excerpt">Taxi HK$290 ke aas-paas, Airport Express HK$120 — aur A21 bus sirf HK$34.6 mein seedha Nathan Road. Budget traveller ka best dost.</p>
+<p>Hong Kong airport se Tsim Sha Tsui ya Mong Kok jaana hai toh A21 bus aapki sabse sasti aur seedhi sawaari hai. Fare sirf HK$34.6 ke aas-paas hai aur bus Nathan Road par hi rukti hai — jahan zyadaatar budget hotels hain.</p>
+<h3>Teen options, saaf hisaab</h3>
+<ul>
+<li>A21 bus: ~HK$34.6, Nathan Road ke stops, lekin traffic mein time zyada lagta hai</li>
+<li>Airport Express train: HK$120, tez hai lekin phir MTR change karna padta hai</li>
+<li>Taxi: ~HK$290, seedha hotel ke darwaze tak</li>
+</ul>
+<h3>Kaise chadhein?</h3>
+<p>Airport ke Ground Transportation Centre se Citybus A21 pakdo, direction Hung Hom ki taraf. Octopus card ya contactless card se tap kar sakte ho. Upar wali seat se sheher ka pehla view bhi mast milta hai.</p>
+<h3>Desi tip</h3>
+<p>Agar flight late night ki hai ya saaman bahut zyada hai toh taxi soch sakte ho, warna A21 se bache hue paise Temple Street ki shopping mein lagao. Fare badal sakta hai, jaane se pehle board par check kar lena.</p>
+<p class="video">🎥 Video mein dekho: <a href="https://youtube.com/shorts/RRzK3nBHNw0" target="_blank" rel="noopener">https://youtube.com/shorts/RRzK3nBHNw0</a></p>
+<p class="klook"><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713066&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F71-airport-express-hong-kong" target="_blank" rel="noopener">Airport Express Ticket — Klook se book karo</a></p>
+<p class="source">Source: <a href="https://www.staycationhk.co/getting-around-hong-kong/hong-kong-airport-to-tsim-sha-tsui/" target="_blank" rel="noopener">Staycation HK — Airport to Tsim Sha Tsui</a></p>
+<div class="g-meta"><span>🎥 Free guide</span><span>📱 Short video</span><span>💰 HK$34.6 mein sheher</span></div>
+</div>
+</article>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/peak-tram.jpg" alt="Laal Peak Tram hariyali ke beech se Victoria Peak ki taraf chadhte hue"></div>
+<div class="g-head"><span class="g-num">04</span><h2>Peak Tram: ticket, bheed aur sahi time — bina phasne wali guide</h2><span class="chip">Ghoomna</span></div>
+<div class="g-body">
+<p class="excerpt">Victoria Peak ka view toh banta hai, lekin galat time par gaye toh ghante bhar ki line. Ticket ke daam aur bheed se bachne ke tareeke.</p>
+<p>Peak Tram Hong Kong ki sabse purani aur famous sawaari hai — seedhi pahadi par chadhti hui tram aur upar se poora Victoria Harbour. Lekin weekend ki dopahar ko Garden Road par line dekh kar dil baith jaata hai.</p>
+<h3>Ticket ka hisaab (jaane se pehle check karna)</h3>
+<ul>
+<li>Adult single: HK$82, return: HK$116 (29 Dec 2025 se naye fare)</li>
+<li>Sky Terrace 428 (Peak Tower ki chhat) ka ticket alag se lagta hai, ~HK$80</li>
+<li>E-ticket online le lo toh QR scan karke seedha andar — counter ki line bachegi</li>
+</ul>
+<h3>Bheed se kaise bachein?</h3>
+<ul>
+<li>Subah jaldi ya shaam ko sunset se pehle jao — view bhi best, bheed bhi kam</li>
+<li>Upar jaakar sirf terrace par mat ruko, Peak ke aas-paas ki free walking path se bhi wahi harbour view milta hai</li>
+<li>Wapsi mein tram ki line lambi ho toh bus ya paidal trail bhi option hai</li>
+</ul>
+<h3>Desi tip</h3>
+<p>Mausam saaf ho tabhi upar jao — badal wale din Peak par sirf dhundh dikhti hai aur paise waste. Subah uthkar pehle aasmaan dekho, phir plan banao.</p>
+<p class="video">🎥 Video mein dekho: <a href="https://youtube.com/shorts/QwTebWLIW0E" target="_blank" rel="noopener">https://youtube.com/shorts/QwTebWLIW0E</a></p>
+<p class="klook"><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713064&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F523-peak-tram-3-in-1-combo-ticket-hong-kong" target="_blank" rel="noopener">Peak Tram Fast-Track Combo (Peak Tram + Sky Terrace 428 + Madame Tussauds) — Klook se book karo</a></p>
+<p class="source">Source: <a href="https://railpass.asia/en/hong-kong/lines/peak-tram/" target="_blank" rel="noopener">RailPass Asia — Peak Tram fares</a></p>
+<div class="g-meta"><span>🎥 Free guide</span><span>📱 Short video</span><span>🎫 Ticket + bheed ke tips</span></div>
+</div>
+</article>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/temple-street.jpg" alt="Temple Street Night Market raat mein — neon lights aur bheed"></div>
+<div class="g-head"><span class="g-num">05</span><h2>Temple Street Night Market: bargaining wali raat</h2><span class="chip">Ghoomna</span></div>
+<div class="g-body">
+<p class="excerpt">Neon lights, sasta saaman aur street food — Jordan ki Temple Street Hong Kong ki sabse rang-birangi raat hai. Bargaining ke rules samjho.</p>
+<p>Shaam dhalte hi Temple Street neon lights se jagmaga uthti hai. Souvenirs, bags, watches, phone covers, kapde — sab kuch milta hai, aur daam wohi jo aap bargaining se tay karo.</p>
+<h3>Kya khareedein, kya chhodein?</h3>
+<ul>
+<li>Souvenirs aur chhote gifts ke liye best jagah hai</li>
+<li>Electronics aur branded cheezon mein nakli ka risk hai — samajh kar lo</li>
+<li>Pehle poori gali ghoom lo, phir khareedo — aage wali dukaan par wahi cheez sasti mil sakti hai</li>
+</ul>
+<h3>Bargaining ka desi formula</h3>
+<p>Pehla daam sunkar muskurāo aur aadhe se shuru karo. Dukaan-daar mana kare toh dheere dheere badho. Cash (HKD) rakho — chhoti dukaanon par card nahi chalta, aur cash par daam bhi jaldi girta hai.</p>
+<h3>Kaise pahunchein?</h3>
+<p>MTR Jordan station se kuch minute ki walk hai. Raat ko market apne full rang mein hoti hai, isliye dinner ke baad ka plan banao. Aas-paas dai pai dong (khule street-food stalls) bhi hain — veg options pehle pooch lena.</p>
+<p class="video">🎥 Video mein dekho: <a href="https://youtube.com/shorts/LE-KQBBQVDE" target="_blank" rel="noopener">https://youtube.com/shorts/LE-KQBBQVDE</a></p>
+<div class="g-meta"><span>🎥 Free guide</span><span>📱 Short video</span><span>🛍️ Bargaining formula</span></div>
+</div>
+</article>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/veg-thali.jpg" alt="Indian veg thali — dal, sabzi, roti, chawal aur salad"></div>
+<div class="g-head"><span class="g-num">06</span><h2>Veg khana Hong Kong mein: desi pet ka jugaad</h2><span class="chip">Khana</span></div>
+<div class="g-body">
+<p class="excerpt">Shudh shakahari ho toh ghabrana mat — Chungking Mansions se lekar Buddhist veg restaurants tak, pet bharne ke pakke thikane.</p>
+<p>Hong Kong mein veg khana dhoondhna pehle mushkil lagta hai, lekin sheher mein Indian community bahut badi hai — isliye dal-roti aur dosa dono mil jaate hain.</p>
+<h3>Pakke thikane</h3>
+<ul>
+<li>Tsim Sha Tsui ke Chungking Mansions ke andar kai Indian restaurants hain — wahan thali, dosa, chole-bhature sab milta hai</li>
+<li>Buddhist vegetarian restaurants mein bina lahsun-pyaaz wala khana bhi mil jaata hai, bas pehle bata do</li>
+<li>Bade malls ke food courts mein Indian counters aam hain</li>
+</ul>
+<h3>Order karte time ye bolo</h3>
+<p>Local jagah par veg maangna ho toh saaf bolo: &quot;No meat, no seafood, no egg&quot; — kyunki yahan kai dishes mein oyster sauce ya shrimp paste chhupa hota hai. Jain khana chahiye toh &quot;no onion, no garlic&quot; alag se kehna padega.</p>
+<h3>Desi tip</h3>
+<p>Hotel Chungking Mansions ke aas-paas liya hai toh khane ki tension khatm. Aur ek din ka khana ghar jaisa chahiye toh Indian grocery stores se ready-to-eat packets bhi mil jaate hain.</p>
+<p class="video">🎥 Video mein dekho: <a href="https://youtube.com/shorts/mJN8RyBz3OQ" target="_blank" rel="noopener">https://youtube.com/shorts/mJN8RyBz3OQ</a></p>
+<div class="g-meta"><span>🎥 Free guide</span><span>📱 Short video</span><span>🥗 Veg + Jain tips</span></div>
+</div>
+</article>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/mtr-platform.jpg" alt="Hong Kong MTR station platform — train khadi hai"></div>
+<div class="g-head"><span class="g-num">07</span><h2>MTR aur Octopus card: sheher ghoomne ka sabse aasan tareeka</h2><span class="chip">Transport</span></div>
+<div class="g-body">
+<p class="excerpt">Ek card, poora sheher. Octopus kaise lein, kitne ka padta hai, aur kab bank card hi kaafi hai — poori jaankari.</p>
+<p>Hong Kong ki MTR duniya ki sabse saaf aur time par chalne wali metro mein se hai. Tourist ke liye sabse aasan hai Octopus card — MTR, bus, tram, ferry, hatta ki convenience stores mein bhi chal jaata hai.</p>
+<h3>Octopus ka hisaab</h3>
+<ul>
+<li>On-Loan adult Octopus: HK$200, jisme HK$50 refundable deposit hai</li>
+<li>Card kisi bhi MTR customer service centre se mil jaata hai</li>
+<li>Wapsi par deposit aur bacha hua balance refund ho jaata hai</li>
+<li>iPhone hai toh Octopus App for Tourists se Apple Wallet mein bhi add kar sakte ho</li>
+</ul>
+<h3>Bank card bhi chalega?</h3>
+<p>MTR ke marked gates par Visa/Mastercard contactless card ya phone tap karke bhi ja sakte ho, fare wahi adult wala lagta hai. Lekin bus, tram aur chhoti dukaanon ke liye Octopus ab bhi sabse kaam ka hai.</p>
+<h3>Desi tip</h3>
+<p>MTR mein khana-peena mana hai aur fine lagta hai — chai-coffee station ke bahar hi khatm karo. Aur escalator par hamesha right side khade ho, left side chalne walon ke liye chhodo.</p>
+<p class="video">🎥 Video mein dekho: <a href="https://youtube.com/shorts/mJN8RyBz3OQ" target="_blank" rel="noopener">https://youtube.com/shorts/mJN8RyBz3OQ</a></p>
+<p class="klook"><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713050&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F1355-tourist-octopus-card-hong-kong" target="_blank" rel="noopener">Tourist Octopus Card — Klook se book karo</a></p>
+<p class="source">Source: <a href="https://waystop.app/guides/hong-kong-octopus-the-peak-and-typhoon-signals" target="_blank" rel="noopener">WaysTop — Octopus card for tourists</a></p>
+<div class="g-meta"><span>🎥 Free guide</span><span>📱 Short video</span><span>💳 Ek card, poora sheher</span></div>
+</div>
+</article>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/winterfest.jpg" alt="Statue Square Central mein bada Christmas tree aur HONG KONG letters"></div>
+<div class="g-head"><span class="g-num">08</span><h2>WinterFest: Christmas par Hong Kong chamakta hai</h2><span class="chip">Offers</span></div>
+<div class="g-body">
+<p class="excerpt">18 November se 5 January tak Central, Tsim Sha Tsui aur Causeway Bay mein lights ka tyohar — zyadaatar bilkul free.</p>
+<p>December mein Hong Kong aaye ho toh WinterFest miss mat karna. 18 November 2026 se 5 January 2027 tak sheher ke teen hisso — Central, Tsim Sha Tsui aur Causeway Bay — mein Christmas lights aur sajawat rehti hai.</p>
+<h3>Kya khaas hai?</h3>
+<ul>
+<li>Central ke Statue Square mein bada Christmas tree aur festive town</li>
+<li>Tsim Sha Tsui ki waterfront buildings par lights ka show</li>
+<li>Causeway Bay ki shopping streets mein sajawat aur offers</li>
+</ul>
+<h3>Paise ka hisaab</h3>
+<p>Lights aur sajawat dekhna bilkul free hai — bas shaam ko promenade par tahlo aur photos lo. Isi season mein malls mein sale bhi chalti hai, shopping ka plan hai toh December best hai.</p>
+<h3>Desi tip</h3>
+<p>Christmas aur New Year ke aas-paas hotels mehange ho jaate hain, booking jaldi karo. Aur shaam ko TST promenade par bheed zyada hoti hai — sunset se pehle pahunch kar jagah pakad lo, phir lights jalne ka nazara dekho.</p>
+<p class="video">🎥 Video mein dekho: <a href="https://youtube.com/shorts/jH1O25Y1ixM" target="_blank" rel="noopener">https://youtube.com/shorts/jH1O25Y1ixM</a></p>
+<p class="source">Source: <a href="https://getaroundhongkong.com/en/routes/christmas-in-hong-kong" target="_blank" rel="noopener">Get Around HK — Christmas in Hong Kong</a></p>
+<div class="g-meta"><span>🎥 Free guide</span><span>📱 Short video</span><span>🆓 Lights dekhna free</span></div>
+</div>
+</article>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/star-ferry.jpg" alt="Hari-safed Star Ferry Victoria Harbour mein skyline ke saamne"></div>
+<div class="g-head"><span class="g-num">09</span><h2>Star Ferry aur TST Promenade: sabse sasta best view</h2><span class="chip">Tips</span></div>
+<div class="g-body">
+<p class="excerpt">Kuch hi dollars mein Victoria Harbour ke beech se skyline — Star Ferry Hong Kong ka sabse purana aur sabse sasta jadoo hai.</p>
+<p>Hong Kong ka sabse famous view lene ke liye mehngi cruise ki zaroorat nahi. Star Ferry Tsim Sha Tsui se Central tak harbour paar karati hai, aur kiraya itna kam hai ki hasi aa jaaye.</p>
+<h3>Plan aisa banao</h3>
+<ul>
+<li>Shaam ko TST Promenade par tahlo — Avenue of Stars aur Clock Tower wahi hain</li>
+<li>Lights jalte hi Star Ferry pakad kar Central jao, beech harbour se dono kinare chamakte dikhte hain</li>
+<li>Octopus card se tap karke seedha chadho, ticket ki line nahi</li>
+</ul>
+<h3>Photo ke liye best time</h3>
+<p>Sunset ke turant baad ka neela aasmaan (blue hour) skyline ke saath sabse khoobsurat lagta hai. Promenade par tripod wale photographers ki line dekh kar sahi jagah samajh aa jaayegi.</p>
+<h3>Desi tip</h3>
+<p>Ye poora plan lagbhag free hai — isliye jis din budget tight ho, us din ki shaam yahi rakho. Paas mein hi Chungking Mansions hai, wapas aakar desi khana kha lena.</p>
+<div class="g-meta"><span>🎥 Free guide</span><span>🆓 Lagbhag free plan</span><span>📸 Best sunset view</span></div>
+</div>
+</article>
+<article class="guide reveal">
+<div class="g-photo"><img src="assets/waterfall.jpg" alt="Hong Kong ke jungle mein waterfall — saaf paani aur hariyali"></div>
+<div class="g-head"><span class="g-num">10</span><h2>Double Dragon Waterfalls: Hong Kong ka chhupa hua waterfall</h2><span class="chip">Ghoomna</span></div>
+<div class="g-body">
+<p class="excerpt">Hong Kong mein waterfall? Haan, aur sirf 15 minute ki walk par! Tung Chung se Bus 3M, phir chhoti si walk.</p>
+<p>Hong Kong mein waterfall? Haan — aur sirf 15 minute ki walk par! Double Dragon Waterfalls Tung Chung mein hai, sheher ki bheed se door ek chhota sa natural escape.</p>
+<h3>Kaise pahunchein</h3>
+<ul>
+<li>MTR Tung Chung station, Exit B se bahar aao</li>
+<li>Wahan se Bus 3M pakdo</li>
+<li>Bus stop se lagbhag 15 minute ki walk — raasta seedha hai, bas halke shoes pehen ke aao</li>
+</ul>
+<h3>Kya dekhne ko milega</h3>
+<p>Do chhoti waterfalls, saaf paani, aur aas-paas hariyali — photo ke liye best jagah hai. Garmi wale din subah jaldi jao, dopahar mein bheed aur garmi dono badh jaati hai.</p>
+<h3>Desi tip</h3>
+<p>Paani mein utarne se pehle depth check karo, aur baarish ke baad path slippery ho jaata hai — dhyaan se chalo. Wapas aate time Tung Chung mein hi khana kha lena, wahan options bahut hain.</p>
+<p class="video">🎥 Video mein dekho: <a href="https://youtube.com/shorts/tdXRUuxbeNo" target="_blank" rel="noopener">https://youtube.com/shorts/tdXRUuxbeNo</a></p>
+<div class="g-meta"><span>🎥 Free guide</span><span>📱 Short video</span><span>🥾 15 min walk</span></div>
+</div>
+</article>
+</section>
+<section id="book">
+<h2 class="sec">Klook se Book Karo</h2>
+<div class="sec-bar"></div>
+<div class="k-grid">
+<div class="k-card reveal"><img src="assets/mtr-platform.jpg" alt="Hong Kong MTR station platform"><div class="k-body"><h3>Hong Kong Tourist Octopus Card</h3><p><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713050&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F1355-tourist-octopus-card-hong-kong" target="_blank" rel="noopener">Klook se book karo</a></p></div></div>
+<div class="k-card reveal"><img src="assets/ngong-ping.jpg" alt="Ngong Ping 360 cable car pahadon ke upar"><div class="k-body"><h3>Ngong Ping 360 Cable Car Ticket</h3><p><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713052&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F45-ngong-ping-360-hong-kong" target="_blank" rel="noopener">Klook se book karo</a></p></div></div>
+<div class="k-card reveal"><img src="assets/disneyland.jpg" alt="Hong Kong Disneyland castle aur fireworks"><div class="k-body"><h3>Hong Kong Disneyland Park Ticket</h3><p><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713057&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F39-hong-kong-disneyland-resort-hong-kong" target="_blank" rel="noopener">Klook se book karo</a></p></div></div>
+<div class="k-card reveal"><img src="assets/ocean-park.jpg" alt="Ocean Park Hong Kong ka entrance aur fountain"><div class="k-body"><h3>Ocean Park Hong Kong Ticket</h3><p><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713060&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F23-ocean-park-hong-kong-hong-kong" target="_blank" rel="noopener">Klook se book karo</a></p></div></div>
+<div class="k-card reveal"><img src="assets/peak-tram.jpg" alt="Laal Peak Tram Victoria Peak ki taraf"><div class="k-body"><h3>Peak Tram Fast-Track Combo (Peak Tram + Sky Terrace 428 + Madame Tussauds)</h3><p><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713064&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F523-peak-tram-3-in-1-combo-ticket-hong-kong" target="_blank" rel="noopener">Klook se book karo</a></p></div></div>
+<div class="k-card reveal"><img src="assets/airport-express.jpg" alt="Hong Kong Airport Express train platform par"><div class="k-body"><h3>Hong Kong Airport Express Ticket</h3><p><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713066&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F71-airport-express-hong-kong" target="_blank" rel="noopener">Klook se book karo</a></p></div></div>
+<div class="k-card reveal"><img src="assets/esim-phone.jpg" alt="Raat mein sheher mein phone dekhte hue traveller"><div class="k-body"><h3>5G eSIM Hong Kong | CSL</h3><p><a class="btn btn-klook" href="https://affiliate.klook.com/redirect?aid=150607&amp;aff_adid=1713068&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F132216-esim-hong-kong-with-high-speed-and-stable-internet-connection%2F" target="_blank" rel="noopener">Klook se book karo</a></p></div></div>
+</div>
+<p class="terms">Note: upar wale links affiliate links hain — in se book karne par humein chhota sa commission milta hai, tumhare liye price wahi rehta hai, koi extra charge nahi lagta.</p>
+</section>
+<section id="esim">
+<h2 class="sec">Hong Kong eSIM — Airalo</h2>
+<div class="sec-bar"></div>
+<div class="k-grid">
+<div class="k-card reveal"><img src="assets/esim-phone.jpg" alt="Raat mein sheher mein phone dekhte hue traveller"><div class="k-body"><h3>Hong Kong eSIM — Airalo</h3><p>Hong Kong aate hi internet chahiye? Airalo eSIM €4 se start hoti hai, unlimited data €12.50 / 3 days se. QR scan karo aur phone mein activate karo — physical SIM ki zaroorat nahi.</p><p><a class="btn btn-airalo" href="https://airalo.tpo.lu/qA7TSqFK" target="_blank" rel="noopener">Airalo se book karo</a></p></div></div>
+</div>
+<p class="terms">Note: ye link affiliate link hai — is se book karne par humein chhota sa commission milta hai, tumhare liye price wahi rehta hai, koi extra charge nahi lagta.</p>
+</section>
+<section id="updates">
+<h2 class="sec">Recent Updates — Hong Kong mein kya ho raha hai</h2>
+<div class="sec-bar"></div>
+<p class="sec-sub">Ye updates 28 December 2026 ki hain.</p>
+<div class="update reveal"><img src="assets/airport-express.jpg" alt="Airport Express train"><div><span class="chip">Transport</span><h3>Airport se sheher: Airport Express aur bus ke fare</h3><p>Airport Express se Hong Kong Station lagbhag 24 minute me pahuncha ja sakta hai, Octopus ya contactless card se fare HK$120 hai, Kowloon ke liye HK$105 aur Tsing Yi ke liye HK$73 hai. Train har 10 minute me 05:54 se 00:48 tak chalti hai, aur Citybus A11 ka fare HK$41.9 aur A21 ka HK$34.6 hai.</p><p class="source">Source: <a href="https://oribrief.com/hong-kong/arrival/hong-kong-airport-to-city-center-transit/" target="_blank" rel="noopener">oribrief.com</a></p></div></div>
+<div class="update reveal"><img src="assets/airport-arrivals.jpg" alt="Hong Kong airport arrivals hall"><div><span class="chip">Transport</span><h3>India se Hong Kong: Cathay Pacific ki flights aur transit rule</h3><p>Cathay Pacific Mumbai, Delhi, Bengaluru, Chennai, Hyderabad aur Kolkata se Hong Kong ki flights deta hai. Agar tum sirf transit area me ruk kar plane badal rahe ho, to kuch extra nahi chahiye. Economy me cabin bag 7 kg allowed hai.</p><p class="source">Source: <a href="https://www.explerainc.com/airlines/cathay-pacific" target="_blank" rel="noopener">www.explerainc.com</a></p></div></div>
+<div class="update reveal"><img src="assets/airport-arrivals.jpg" alt="Hong Kong airport arrivals hall"><div><span class="chip">Rules</span><h3>Hong Kong entry ke liye documents checklist</h3><p>Travel karte waqt Indian passport kam se kam 6 mahine valid hona chahiye, aur PAR slip blank white A4 paper par print karke sign karke saath rakho. Wahi passport use karo jisse register kiya tha, saath me onward ya return ticket aur stay ke liye kaafi paise bhi hone chahiye.</p><p class="source">Source: <a href="https://tripmazer.com/visa-free-countries/indian-passport/hong-kong" target="_blank" rel="noopener">tripmazer.com</a></p></div></div>
+<div class="update reveal"><img src="assets/airport-arrivals.jpg" alt="Hong Kong airport arrivals hall"><div><span class="chip">Rules</span><h3>PAR fail ho ya 14 din se zyada rukna ho to visa lena padega</h3><p>Agar PAR fail ho jaye ya tumhe 14 din se zyada rukna ho, to visit visa chahiye hoga, jo aam taur par chaar hafte me milta hai. Visit visa ki fee HKD 330 (lagbhag INR 3,900) hai aur transit visa HKD 170 (lagbhag INR 2,000) hai. Isliye non-refundable flights book karne se pehle PAR kar lena behtar hai.</p><p class="source">Source: <a href="https://yatrakompass.com/guides/hong-kong-visa-for-indians/" target="_blank" rel="noopener">yatrakompass.com</a></p></div></div>
+<div class="update reveal"><img src="assets/airport-arrivals.jpg" alt="Hong Kong airport arrivals hall"><div><span class="chip">Rules</span><h3>Hong Kong PAR: Free registration, 14 din tak visa-free stay</h3><p>Indian passport holders ko Hong Kong me 14 din tak ki visit ke liye visa nahi chahiye, lekin pehle free online Pre-arrival Registration (PAR) karna zaroori hai. Passport kam se kam 6 mahine valid hona chahiye, result turant online milta hai, aur ek PAR 6 mahine tak multiple visits ke liye valid rehta hai. Direct air transit me airport se bahar nikle bina PAR ki zaroorat nahi hai.</p><p class="source">Source: <a href="https://www.settledin.app/blog/hong-kong-visa-for-indians" target="_blank" rel="noopener">www.settledin.app</a></p></div></div>
+</section>
+</main>
+<a class="fab-buy" href="#buy">📕 Buy Guides — HK$59 se</a>
+<footer>
+<p><strong>Indian Desi Hk</strong> — Hong Kong, Indian style 🇮🇳🇭🇰</p>
+<p><a href="https://www.instagram.com/indiandesihk" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.youtube.com/@IndianDesiHk" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://payhip.com/IndianDesiHk" target="_blank" rel="noopener">Buy Guides (Payhip)</a></p>
+<p>Content: @IndianDesiHk ki Muse website se. Fares aur timings badal sakte hain — jaane se pehle official website par check kar lena.</p>
+<p class="terms">Terms &amp; Conditions: Digital product hai — khareedne ke baad refund nahi hoga.</p>
+</footer>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
