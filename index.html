@@ -128,6 +128,26 @@ h2.sec { font-size: 1.7rem; margin: 0 0 6px; background: linear-gradient(90deg, 
 .fab-buy:hover { transform: translateY(-3px) scale(1.04); }
 .fab-chat { position: fixed; right: 18px; bottom: 84px; z-index: 40; background: #25D366; color: #fff; font-weight: 900; text-decoration: none; padding: 14px 20px; border-radius: 999px; box-shadow: 0 12px 30px rgba(37,211,102,.55); animation: fabpulse 2.4s ease-in-out infinite; transition: transform .25s ease; }
 .fab-chat:hover { transform: translateY(-3px) scale(1.04); }
+button.fab-chat { border: 0; cursor: pointer; font-family: inherit; font-size: 1rem; }
+#chat-panel { position: fixed; right: 18px; bottom: 150px; z-index: 50; width: min(360px, calc(100vw - 36px)); height: min(480px, calc(100vh - 180px)); background: #fff; color: #1F2937; border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.4); display: flex; flex-direction: column; overflow: hidden; transition: opacity .2s, transform .2s; }
+#chat-panel.chat-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.chat-head { background: linear-gradient(135deg, #FF9933, #EC4899); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+.chat-head strong { display: block; font-size: 1rem; }
+.chat-online { font-size: .8rem; opacity: .95; }
+#chat-close { background: transparent; border: 0; color: #fff; font-size: 1.1rem; cursor: pointer; }
+#chat-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #FFF7ED; }
+.msg { max-width: 85%; padding: 9px 12px; border-radius: 14px; font-size: .92rem; line-height: 1.45; }
+.msg.bot { background: #fff; border: 1px solid #FED7AA; align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg.user { background: linear-gradient(135deg, #FF9933, #F97316); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+.msg a { color: #C2410C; font-weight: 700; }
+.msg.user a { color: #fff; }
+.msg.typing { font-style: italic; opacity: .7; }
+#chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #fff; border-top: 1px solid #FED7AA; }
+#chat-chips button { background: #FFF7ED; border: 1px solid #FDBA74; color: #C2410C; border-radius: 999px; padding: 6px 10px; font-size: .82rem; cursor: pointer; }
+#chat-form { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid #FED7AA; }
+#chat-input { flex: 1; border: 1px solid #FDBA74; border-radius: 999px; padding: 9px 14px; font-size: .92rem; outline: none; min-width: 0; }
+#chat-form button { background: linear-gradient(135deg, #FF9933, #EC4899); color: #fff; border: 0; border-radius: 50%; width: 38px; height: 38px; font-size: 1rem; cursor: pointer; flex-shrink: 0; }
+@media (max-width: 640px) { #chat-panel { bottom: 136px; } }
 @keyframes fabpulse { 0%,100% { box-shadow: 0 12px 30px rgba(249,115,22,.55), 0 0 0 0 rgba(249,115,22,.45); } 50% { box-shadow: 0 12px 30px rgba(249,115,22,.55), 0 0 0 12px rgba(249,115,22,0); } }
 
 footer { background: #0F1626; border-top: 1px solid var(--line); color: #9AA7BD; text-align: center; padding: 30px 16px; }
@@ -515,13 +535,25 @@ footer a { color: #FDBA74; }
 </section>
 </main>
 <a class="fab-buy" href="#buy">📕 Buy Guides — HK$59 se</a>
-<a class="fab-chat" href="https://wa.me/85255877796?text=Hi!%20Hong%20Kong%20trip%20ke%20baare%20mein%20poochna%20hai." target="_blank" rel="noopener" aria-label="Live chat on WhatsApp">💬 Live Chat</a>
+<button class="fab-chat" id="chat-toggle" type="button" aria-label="Live chat kholo">💬 Live Chat</button>
 <footer>
 <p><strong>Indian Desi Hk</strong> — Hong Kong, Indian style 🇮🇳🇭🇰</p>
 <p><a href="https://www.instagram.com/indiandesihk" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.youtube.com/@IndianDesiHk" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://collabstr.com/indiandesihk" target="_blank" rel="noopener">Work With Me (Collabstr)</a> &middot; <a href="https://payhip.com/IndianDesiHk" target="_blank" rel="noopener">Buy Guides (Payhip)</a></p>
 <p>Content: @IndianDesiHk ki Muse website se. Fares aur timings badal sakte hain — jaane se pehle official website par check kar lena.</p>
 <p class="terms">Terms &amp; Conditions: Digital product hai — khareedne ke baad refund nahi hoga.</p>
 </footer>
+<div id="chat-panel" class="chat-hidden" role="dialog" aria-label="Live chat">
+  <div class="chat-head"><div><strong>🇮🇳🇭🇰 Indian Desi Hk</strong><span class="chat-online">● Online — turant jawab</span></div><button id="chat-close" type="button" aria-label="Chat band karo">✕</button></div>
+  <div id="chat-msgs"></div>
+  <div id="chat-chips">
+    <button type="button" data-q="Visa / PAR kya chahiye?">Visa / PAR</button>
+    <button type="button" data-q="Octopus card kaise lein?">Octopus Card</button>
+    <button type="button" data-q="Veg khana kahan milega?">Veg Khana</button>
+    <button type="button" data-q="Disneyland ticket kitne ka hai?">Disneyland</button>
+    <button type="button" data-q="Custom trip plan kaise book karein?">Custom Trip Plan</button>
+  </div>
+  <form id="chat-form"><input id="chat-input" type="text" placeholder="Apna sawaal likho…" autocomplete="off"><button type="submit" aria-label="Bhejo">➤</button></form>
+</div>
 <script>
 (function () {
   var els = document.querySelectorAll('.reveal');
@@ -530,6 +562,88 @@ footer a { color: #FDBA74; }
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
   els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  var panel = document.getElementById('chat-panel');
+  var toggle = document.getElementById('chat-toggle');
+  var closeBtn = document.getElementById('chat-close');
+  var msgs = document.getElementById('chat-msgs');
+  var form = document.getElementById('chat-form');
+  var input = document.getElementById('chat-input');
+  var greeted = false;
+  var WA = 'https://wa.me/85255877796?text=Hi!%20Hong%20Kong%20trip%20ke%20baare%20mein%20poochna%20hai.';
+  var IG = 'https://ig.me/m/indiandesihk';
+  var KB = [
+    { k: ['visa', 'par', 'passport'], r: 'Indian passport holders ko Hong Kong ke liye PAR (Pre-arrival Registration) karna hota hai — online, free, 6 mahine ke liye valid, ek baar mein 14 din tak ruk sakte ho. Poora checklist hamari Guides mein hai. ✈️' },
+    { k: ['octopus'], r: 'Octopus card Hong Kong ki lifeline hai — MTR, bus, ferry, 7-Eleven sab jagah chalta hai. Airport ya kisi bhi MTR station se le sakte ho, aur wapas karne par deposit refund mil jata hai. 🐙' },
+    { k: ['veg', 'jain', 'khana', 'food', 'restaurant'], r: 'Hong Kong mein veg aur Jain khana aasani se milta hai — hamare Veg Guide mein 17 verified restaurants hain, order karne ke Hindi phrase cards ke saath. Guide sirf HK$59 — upar "Buy Guides" section dekho. 🥗' },
+    { k: ['disney', 'disneyland'], r: 'Hong Kong Disneyland ke tickets website ke "Trip.com se Book Karo" section mein best deals par milte hain — wahan se seedha book kar sakte ho. 🎢' },
+    { k: ['ocean park'], r: 'Ocean Park ke tickets bhi website ke "Trip.com se Book Karo" section mein milte hain — best deals wahi par hain. 🐬' },
+    { k: ['ngong', 'cable car', 'peak tram', 'peak'], r: 'Ngong Ping 360 aur Peak Tram ke tickets website ke "Trip.com se Book Karo" section mein book kar sakte ho. 🚡' },
+    { k: ['hotel', 'stay', 'rehna'], r: 'Hong Kong ke hotels website ke "Trip.com se Book Karo" section mein dekho — best deals wahi milenge. 🏨' },
+    { k: ['budget', 'price', 'kitne', 'kharcha', 'cost', 'paisa'], r: 'Budget ka poora plan hamare Budget Planner guide (HK$71) mein hai — kharcha kahan kitna, bachane ke tareeke, sab kuch. "Buy Guides" section mein dekho. 💰' },
+    { k: ['custom', 'plan', 'itinerary'], r: 'Custom 3-day Hong Kong trip plan Hindi mein banwayein — pehle 5 plans sirf HK$49 (uske baad HK$99). Instagram @indiandesihk par DM karo "PLAN". 🗺️' },
+    { k: ['mtr', 'metro', 'transport', 'bus'], r: 'MTR Hong Kong mein ghoomne ka sabse tez aur sasta tareeka hai — Octopus card ke saath aur bhi aasan. MTR tips aur routes hamari Guides mein hain. 🚇' },
+    { k: ['hello', 'hi', 'hey', 'namaste', 'namaskar', 'salaam'], r: 'Namaste! 🙏 Hong Kong trip ke baare mein kuch bhi poocho — visa, Octopus, veg khana, Disneyland, ya custom trip plan.' },
+    { k: ['human', 'insaan', 'agent', 'call', 'baat karni'], r: 'Kisi insaan se baat karni hai? <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp par message karo</a> ya <a href="' + IG + '" target="_blank" rel="noopener">Instagram DM</a> karo — team jaldi jawab degi. 💬' },
+    { k: ['thank', 'shukriya', 'dhanyavad'], r: 'Koi baat nahi! 🙏 Aur kuch poochna ho to likho — Hong Kong trip ki taiyaari mein madad karke khushi hogi.' }
+  ];
+  function addMsg(text, who) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + who;
+    if (who === 'bot') { d.innerHTML = text; } else { d.textContent = text; }
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+  function reply(q) {
+    var t = (q || '').toLowerCase();
+    var typing = addMsg('likh raha hai…', 'bot typing');
+    setTimeout(function () {
+      typing.remove();
+      var found = null;
+      for (var i = 0; i < KB.length; i++) {
+        for (var j = 0; j < KB[i].k.length; j++) {
+          if (t.indexOf(KB[i].k[j]) !== -1) { found = KB[i].r; break; }
+        }
+        if (found) break;
+      }
+      if (!found) {
+        found = 'Iska jawab mere paas abhi nahi hai — par tum <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp par pooch sakte ho</a> ya <a href="' + IG + '" target="_blank" rel="noopener">Instagram DM</a> karo @indiandesihk — wahan se jaldi jawab milega. 💬';
+      }
+      addMsg(found, 'bot');
+    }, 600);
+  }
+  function ask(q) {
+    q = (q || '').trim();
+    if (!q) return;
+    addMsg(q, 'user');
+    reply(q);
+  }
+  function openChat() {
+    panel.classList.remove('chat-hidden');
+    if (!greeted) {
+      greeted = true;
+      addMsg('Namaste! 🙏 Main Indian Desi Hk ka assistant hun. Hong Kong trip ke baare mein kuch bhi poocho — visa, Octopus, veg khana, Disneyland, ya custom trip plan.', 'bot');
+    }
+    input.focus();
+  }
+  toggle.addEventListener('click', function () {
+    if (panel.classList.contains('chat-hidden')) { openChat(); }
+    else { panel.classList.add('chat-hidden'); }
+  });
+  closeBtn.addEventListener('click', function () { panel.classList.add('chat-hidden'); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value;
+    input.value = '';
+    ask(v);
+  });
+  document.querySelectorAll('#chat-chips button').forEach(function (b) {
+    b.addEventListener('click', function () { ask(b.getAttribute('data-q')); });
+  });
 })();
 </script>
 </body>
