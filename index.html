@@ -43,6 +43,7 @@ header.hero p.lead { margin: 0 auto 10px; max-width: 660px; font-size: 1.15rem; 
 .btn-tripcom { background: #3264FF; color: #fff; }
 .btn-airalo { background: #0284C7; color: #fff; }
 .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+.btn-whatsapp { background: #25D366; color: #fff; box-shadow: 0 10px 26px rgba(37,211,102,.45); }
 
 /* ---------- Sticky nav ---------- */
 nav { position: sticky; top: 0; z-index: 20; background: rgba(11,15,26,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 10px 16px; text-align: center; }
@@ -125,6 +126,8 @@ h2.sec { font-size: 1.7rem; margin: 0 0 6px; background: linear-gradient(90deg, 
 /* ---------- Floating Buy button ---------- */
 .fab-buy { position: fixed; right: 18px; bottom: 18px; z-index: 40; background: linear-gradient(135deg, #FF9933, #EC4899); color: #fff; font-weight: 900; text-decoration: none; padding: 14px 20px; border-radius: 999px; box-shadow: 0 12px 30px rgba(249,115,22,.55); animation: fabpulse 2.4s ease-in-out infinite; transition: transform .25s ease; }
 .fab-buy:hover { transform: translateY(-3px) scale(1.04); }
+.fab-chat { position: fixed; right: 18px; bottom: 84px; z-index: 40; background: #25D366; color: #fff; font-weight: 900; text-decoration: none; padding: 14px 20px; border-radius: 999px; box-shadow: 0 12px 30px rgba(37,211,102,.55); animation: fabpulse 2.4s ease-in-out infinite; transition: transform .25s ease; }
+.fab-chat:hover { transform: translateY(-3px) scale(1.04); }
 @keyframes fabpulse { 0%,100% { box-shadow: 0 12px 30px rgba(249,115,22,.55), 0 0 0 0 rgba(249,115,22,.45); } 50% { box-shadow: 0 12px 30px rgba(249,115,22,.55), 0 0 0 12px rgba(249,115,22,0); } }
 
 footer { background: #0F1626; border-top: 1px solid var(--line); color: #9AA7BD; text-align: center; padding: 30px 16px; }
@@ -144,6 +147,7 @@ footer a { color: #FDBA74; }
   .update { flex-direction: column; }
   .update img { width: 100%; height: 150px; }
   .fab-buy { padding: 12px 16px; font-size: .92rem; }
+  .fab-chat { padding: 12px 16px; font-size: .92rem; bottom: 76px; }
   h2.sec { font-size: 1.45rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -184,6 +188,7 @@ footer a { color: #FDBA74; }
 <a href="#book">Klook se Book Karo</a>
 <a href="#updates">Recent Updates</a>
 <a href="#testimonials">Testimonials</a>
+<a href="#contact">Contact Us</a>
 <a class="nav-buy" href="#buy">📕 Buy Now</a>
 </nav>
 <main>
@@ -498,8 +503,19 @@ footer a { color: #FDBA74; }
 <div class="card reveal"><div class="card-body"><p class="t-stars">🤝</p><p class="t-quote">Brand ya hotel se ho? Hamare UGC videos aur photos Collabstr par dekho — Hindi/English, Hong Kong location par shoot.</p><p class="t-name">UGC packages — US$50 se</p><p><a class="btn btn-ghost" href="https://collabstr.com/indiandesihk" target="_blank" rel="noopener">Work With Me — Collabstr</a></p></div></div>
 </div>
 </section>
+<section id="contact" class="reveal">
+<h2 class="sec">Contact Us — Humse Baat Karo</h2>
+<div class="sec-bar"></div>
+<p class="sec-sub">Hong Kong trip ka sawaal ho, custom trip plan chahiye ho, ya guide ke baare mein kuch poochna ho — seedha message karo. Hum jaldi jawab denge.</p>
+<div class="cards">
+<div class="card reveal"><div class="card-body"><p class="t-stars">💬</p><h3>Live Chat — WhatsApp</h3><p class="desc">Sabse tez tareeka — WhatsApp par seedha chat karo. Trip plan, tickets, khana, MTR — kuch bhi poocho.</p><p><a class="btn btn-whatsapp" href="https://wa.me/85255877796?text=Hi!%20Hong%20Kong%20trip%20ke%20baare%20mein%20poochna%20hai." target="_blank" rel="noopener">WhatsApp par Chat Karo</a></p></div></div>
+<div class="card reveal"><div class="card-body"><p class="t-stars">📸</p><h3>Instagram DM</h3><p class="desc">Instagram par DM karo — reels, guides aur trip plan ke liye. Custom 3-day plan ke liye "PLAN" likh kar bhejo.</p><p><a class="btn btn-light" href="https://ig.me/m/indiandesihk" target="_blank" rel="noopener">Instagram par DM karo</a></p></div></div>
+<div class="card reveal"><div class="card-body"><p class="t-stars">✉️</p><h3>Email</h3><p class="desc">Detail mein likhna ho to email karo — brand collaboration, UGC work ya lamba sawaal.</p><p><a class="btn btn-dark" href="mailto:deepakpandey.hk@gmail.com?subject=Hong%20Kong%20Trip%20—%20Sawaal" target="_blank" rel="noopener">Email karo</a></p></div></div>
+</div>
+</section>
 </main>
 <a class="fab-buy" href="#buy">📕 Buy Guides — HK$59 se</a>
+<a class="fab-chat" href="https://wa.me/85255877796?text=Hi!%20Hong%20Kong%20trip%20ke%20baare%20mein%20poochna%20hai." target="_blank" rel="noopener" aria-label="Live chat on WhatsApp">💬 Live Chat</a>
 <footer>
 <p><strong>Indian Desi Hk</strong> — Hong Kong, Indian style 🇮🇳🇭🇰</p>
 <p><a href="https://www.instagram.com/indiandesihk" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.youtube.com/@IndianDesiHk" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://collabstr.com/indiandesihk" target="_blank" rel="noopener">Work With Me (Collabstr)</a> &middot; <a href="https://payhip.com/IndianDesiHk" target="_blank" rel="noopener">Buy Guides (Payhip)</a></p>
