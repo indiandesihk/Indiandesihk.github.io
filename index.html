@@ -12,6 +12,13 @@
 <meta property="og:image" content="https://indiandesihk.github.io/assets/hero-skyline.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B0F1A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IndianDesiHk">
+<link rel="apple-touch-icon" href="assets/hero-skyline.jpg">
 <style>
 * { box-sizing: border-box; }
 :root {
@@ -194,6 +201,15 @@ footer a { color: #FDBA74; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- App install ---------- */
+button.btn { font: inherit; cursor: pointer; }
+.app-modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); align-items: center; justify-content: center; padding: 20px; }
+.app-modal.open { display: flex; }
+.app-modal-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; max-width: 440px; width: 100%; padding: 24px; text-align: left; }
+.app-modal-card h3 { margin: 0 0 8px; }
+.app-modal-card ol { margin: 12px 0; padding-left: 22px; line-height: 1.9; }
+.app-modal-card .close-x { float: right; background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; line-height: 1; }
 </style>
 </head>
 <body>
@@ -220,6 +236,10 @@ footer a { color: #FDBA74; }
 <a class="btn btn-dark" href="https://www.youtube.com/@IndianDesiHk" target="_blank" rel="noopener">YouTube — @IndianDesiHk</a>
 <a class="btn btn-ghost" href="https://collabstr.com/indiandesihk" target="_blank" rel="noopener">Work With Me — UGC 🤝</a>
 </p>
+<p id="app">
+<button type="button" class="btn btn-dark" id="btn-iphone-app">🍎 iPhone App</button>
+<button type="button" class="btn btn-dark" id="btn-android-app">🤖 Android App</button>
+</p>
 </div>
 </header>
 <nav>
@@ -232,6 +252,7 @@ footer a { color: #FDBA74; }
 <a href="#updates">Recent Updates</a>
 <a href="#testimonials">Testimonials</a>
 <a href="#contact">Contact Us</a>
+<a href="#app">📱 App</a>
 <a class="nav-buy" href="#buy">📕 Buy Now</a>
 </nav>
 <main>
@@ -724,6 +745,52 @@ footer a { color: #FDBA74; }
     if (open) { load(); }
   });
   closeBtn.addEventListener('click', function () { panel.classList.remove('open'); });
+})();
+</script>
+<div class="app-modal" id="app-modal" role="dialog" aria-modal="true">
+  <div class="app-modal-card">
+    <button class="close-x" id="app-modal-close" aria-label="Band karo">✕</button>
+    <h3 id="app-modal-title">📱 App install karo</h3>
+    <div id="app-modal-body"></div>
+    <p><button type="button" class="btn btn-buy" id="app-modal-ok">Theek hai</button></p>
+  </div>
+</div>
+<script>
+(function () {
+  var modal = document.getElementById('app-modal');
+  var title = document.getElementById('app-modal-title');
+  var body = document.getElementById('app-modal-body');
+  var btnIPhone = document.getElementById('btn-iphone-app');
+  var btnAndroid = document.getElementById('btn-android-app');
+  var closeBtn = document.getElementById('app-modal-close');
+  var okBtn = document.getElementById('app-modal-ok');
+  var deferredPrompt = null;
+
+  var iosSteps = '<p>iPhone par button se direct add nahi hota — Apple ne ye allow nahi kiya. Bas 3 steps hain:</p><ol><li>Safari mein neeche <b>Share</b> button dabao (upar ki taraf teer wala icon)</li><li><b>Add to Home Screen</b> chuno</li><li><b>Add</b> dabao — ho gaya! Icon home screen par aa jayega, app jaisi khulegi.</li></ol><p style="color:var(--muted);font-size:.92rem;">Tip: ye page Safari mein khula hona chahiye.</p>';
+  var androidSteps = '<p>Android par bas ye karo:</p><ol><li>Chrome mein upar <b>⋮</b> (teen dots) dabao</li><li><b>Install app</b> ya <b>Add to Home screen</b> chuno</li><li><b>Install</b> dabao — ho gaya!</li></ol>';
+  var androidDone = '<p>✅ Install ho raha hai — home screen par icon aa jayega!</p>';
+
+  function openModal(t, html) { title.innerHTML = t; body.innerHTML = html; modal.classList.add('open'); }
+  function closeModal() { modal.classList.remove('open'); }
+  function isStandalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone; }
+
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; });
+
+  if (btnIPhone) { btnIPhone.addEventListener('click', function (e) { e.preventDefault(); openModal('🍎 iPhone App', iosSteps); }); }
+  if (btnAndroid) { btnAndroid.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (c) { if (c.outcome === 'accepted') { openModal('🤖 Android App', androidDone); } deferredPrompt = null; });
+    } else { openModal('🤖 Android App', androidSteps); }
+  }); }
+  if (closeBtn) { closeBtn.addEventListener('click', closeModal); }
+  if (okBtn) { okBtn.addEventListener('click', closeModal); }
+  modal.addEventListener('click', function (e) { if (e.target === modal) { closeModal(); } });
+
+  if (isStandalone()) { var w = document.getElementById('app'); if (w) { w.style.display = 'none'; } }
+
+  if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
 })();
 </script>
 </body>
