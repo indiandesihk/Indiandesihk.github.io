@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://indiandesihk.github.io/sitemap.xml
