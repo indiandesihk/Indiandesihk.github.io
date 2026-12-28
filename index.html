@@ -19,6 +19,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="IndianDesiHk">
 <link rel="apple-touch-icon" href="assets/hero-skyline.jpg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 * { box-sizing: border-box; }
 :root {
@@ -210,6 +212,13 @@ button.btn { font: inherit; cursor: pointer; }
 .app-modal-card h3 { margin: 0 0 8px; }
 .app-modal-card ol { margin: 12px 0; padding-left: 22px; line-height: 1.9; }
 .app-modal-card .close-x { float: right; background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; line-height: 1; }
+
+/* ---------- Flight tracker ---------- */
+#flight-map { height: 420px; border-radius: 16px; border: 1px solid var(--line); z-index: 1; }
+.flight-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.flight-bar input { flex: 1; min-width: 180px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; }
+.flight-status { color: var(--muted); font-size: .92rem; margin: 8px 0 0; }
+.plane-marker { background: none; border: none; font-size: 18px; line-height: 1; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
 </style>
 </head>
 <body>
@@ -240,6 +249,9 @@ button.btn { font: inherit; cursor: pointer; }
 <button type="button" class="btn btn-dark" id="btn-iphone-app">🍎 iPhone App</button>
 <button type="button" class="btn btn-dark" id="btn-android-app">🤖 Android App</button>
 </p>
+<p>
+<a class="btn btn-ghost" href="#flights">✈️ Live Flight Tracker</a>
+</p>
 </div>
 </header>
 <nav>
@@ -253,6 +265,7 @@ button.btn { font: inherit; cursor: pointer; }
 <a href="#testimonials">Testimonials</a>
 <a href="#contact">Contact Us</a>
 <a href="#app">📱 App</a>
+<a href="#flights">✈️ Flight Tracker</a>
 <a class="nav-buy" href="#buy">📕 Buy Now</a>
 </nav>
 <main>
@@ -554,6 +567,19 @@ button.btn { font: inherit; cursor: pointer; }
 </div>
 <p class="terms">Note: ye link affiliate link hai — is se book karne par humein chhota sa commission milta hai, tumhare liye price wahi rehta hai, koi extra charge nahi lagta.</p>
 </section>
+<section id="flights" class="reveal">
+<h2 class="sec">✈️ Live Flight Tracker — Hong Kong</h2>
+<div class="sec-bar"></div>
+<p class="sec-sub">Hong Kong ke upar abhi live udd rahi flights — map par dekho, kisi bhi plane par tap karo. Har 15 second mein update hota hai.</p>
+<div class="flight-bar">
+<input id="flight-search" type="text" placeholder="Callsign likho — jaise AIC, CPA, IGO..." autocomplete="off">
+<button type="button" class="btn btn-dark" id="flight-search-btn">Search</button>
+<button type="button" class="btn btn-ghost" id="flight-refresh-btn">↻ Refresh</button>
+</div>
+<div id="flight-map"></div>
+<p class="flight-status" id="flight-status">🔴 LIVE — load ho raha hai...</p>
+<p class="terms">Live data: OpenSky Network (free, public flight data). Plane ki position thodi delayed ho sakti hai. Detail ke liye <a href="https://www.flightradar24.com/" target="_blank" rel="noopener">Flightradar24 par dekho</a>.</p>
+</section>
 <section id="updates">
 <h2 class="sec">Recent Updates — Hong Kong mein kya ho raha hai</h2>
 <div class="sec-bar"></div>
@@ -791,6 +817,64 @@ button.btn { font: inherit; cursor: pointer; }
   if (isStandalone()) { var w = document.getElementById('app'); if (w) { w.style.display = 'none'; } }
 
   if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+})();
+</script>
+<script>
+(function () {
+  var mapEl = document.getElementById('flight-map');
+  var statusEl = document.getElementById('flight-status');
+  if (!mapEl || typeof L === 'undefined') { if (statusEl) { statusEl.textContent = '⚠️ Map load nahi hua — page refresh karo.'; } return; }
+  var map = L.map('flight-map').setView([22.5, 113.5], 6);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 12, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  var markers = {};
+  var searchInput = document.getElementById('flight-search');
+  var searchBtn = document.getElementById('flight-search-btn');
+  var refreshBtn = document.getElementById('flight-refresh-btn');
+  var filter = '';
+  var MAX_MARKERS = 250;
+
+  function fmtAlt(m) { return m == null ? '—' : Math.round(m * 3.28084).toLocaleString('en-US') + ' ft'; }
+  function fmtSpd(ms) { return ms == null ? '—' : Math.round(ms * 1.94384) + ' knots'; }
+
+  function loadFlights() {
+    var url = 'https://opensky-network.org/api/states/all?lamin=8&lamax=32&lomin=95&lomax=125';
+    fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+      var states = data.states || [];
+      var shown = 0, seen = {};
+      states.forEach(function (s) {
+        var icao = s[0], call = (s[1] || '').trim(), lon = s[5], lat = s[6], heading = s[10], alt = s[7], spd = s[9];
+        if (lat == null || lon == null) { return; }
+        if (filter && call.toUpperCase().indexOf(filter) === -1) { return; }
+        if (shown >= MAX_MARKERS) { return; }
+        seen[icao] = true; shown++;
+        var label = call || icao;
+        var popup = '<b>' + label + '</b><br>Altitude: ' + fmtAlt(alt) + '<br>Speed: ' + fmtSpd(spd) + '<br>Country: ' + (s[2] || '—');
+        if (markers[icao]) {
+          markers[icao].setLatLng([lat, lon]);
+          markers[icao].setPopupContent(popup);
+          var el = markers[icao].getElement();
+          if (el) { var sp = el.querySelector('span'); if (sp) { sp.style.transform = 'rotate(' + (heading || 0) + 'deg)'; } }
+        } else {
+          var icon = L.divIcon({ className: 'plane-marker', html: '<span style="display:inline-block;transform:rotate(' + (heading || 0) + 'deg);">✈</span>', iconSize: [20, 20], iconAnchor: [10, 10] });
+          markers[icao] = L.marker([lat, lon], { icon: icon, title: label }).addTo(map).bindPopup(popup);
+        }
+      });
+      Object.keys(markers).forEach(function (k) { if (!seen[k]) { map.removeLayer(markers[k]); delete markers[k]; } });
+      var now = new Date();
+      var hh = ('0' + now.getHours()).slice(-2), mm = ('0' + now.getMinutes()).slice(-2), ss = ('0' + now.getSeconds()).slice(-2);
+      statusEl.textContent = '🔴 LIVE — ' + shown + ' flights dikh rahe hain • updated ' + hh + ':' + mm + ':' + ss;
+    }).catch(function () {
+      statusEl.textContent = '⚠️ Live data abhi load nahi hua — ↻ Refresh dabao ya thodi der mein dobara try karo.';
+    });
+  }
+
+  function applySearch() { filter = (searchInput.value || '').trim().toUpperCase(); loadFlights(); }
+  if (searchBtn) { searchBtn.addEventListener('click', applySearch); }
+  if (searchInput) { searchInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { applySearch(); } }); }
+  if (refreshBtn) { refreshBtn.addEventListener('click', loadFlights); }
+
+  loadFlights();
+  setInterval(function () { if (!document.hidden) { loadFlights(); } }, 15000);
 })();
 </script>
 </body>
