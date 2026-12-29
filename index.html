@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += ' js';</script>
 <title>Hong Kong Guide in Hindi | Indian Tourists — IndianDesiHk</title>
 <meta name="description" content="Hong Kong trip from India? PAR visa FREE, veg food, MTR + Octopus, Disneyland tickets, budget tips — Hindi mein Hong Kong guide, 4 PDF guides aur trip plan.">
 <meta property="og:type" content="website">
@@ -400,7 +401,7 @@ h2.sec { font-size: 1.7rem; margin: 0 0 6px; background: linear-gradient(90deg, 
 .sec-bar { width: 64px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--saffron), var(--pink), var(--cyan)); margin-bottom: 22px; }
 
 /* ---------- Reveal on scroll ---------- */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+html.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Guide cards ---------- */
@@ -533,7 +534,7 @@ footer a { color: #FDBA74; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  html.js .reveal, .reveal { opacity: 1; transform: none; }
 }
 
 /* ---------- App install ---------- */
@@ -619,7 +620,7 @@ button.btn { font: inherit; cursor: pointer; }
 <p>Chahiye: passport details (naam, passport number, date of birth, expiry) + travel dates. Payment pehle — FPS se.</p>
 <p><a class="btn btn-buy" href="https://wa.me/85255877796?text=Hi!%20Mujhe%20Hong%20Kong%20PAR%20apply%20karwana%20hai." target="_blank" rel="noopener">WhatsApp par PAR Apply Karo — HK$99</a></p>
 </section>
-<section id="buy" class="reveal">
+<section id="buy">
 <h2 class="sec">Buy Guides — PDF &amp; Spreadsheet</h2>
 <p class="buy-note"><strong>8 naye guides aa gaye</strong> — Bundle, Phrase Cards, Temples, Maps Pack, Packing Checklist, Trip Budget Spreadsheet, Mega Bundle aur Disneyland + Ocean Park Guide.</p>
 <div class="sec-bar"></div>
@@ -1017,8 +1018,9 @@ button.btn { font: inherit; cursor: pointer; }
   if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.1 });
+  }, { threshold: 0, rootMargin: '0px 0px -30px 0px' });
   els.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 3000);
 })();
 </script>
 <script>
