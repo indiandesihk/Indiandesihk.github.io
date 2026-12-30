@@ -635,9 +635,11 @@ button.btn { font: inherit; cursor: pointer; }
 .plane-marker { background: none; border: none; font-size: 18px; line-height: 1; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
 
 /* ---------- Book Your Flights / Book Hotels (blink + glitter tabs) ---------- */
-.nav-blink { color: #1A1200 !important; background: linear-gradient(90deg, #FACC15, #FF9933, #FDE68A, #FF9933, #FACC15); background-size: 200% auto; padding: 6px 14px; border-radius: 999px; box-shadow: 0 0 14px rgba(250,204,21,.55); animation: blinkglow 1.6s ease-in-out infinite, sparkleshine 3s linear infinite; }
+.nav-blink { font-weight: 700; color: #1A1200 !important; background: linear-gradient(90deg, #FACC15, #FF9933, #FDE68A, #FF9933, #FACC15); background-size: 200% auto; padding: 6px 14px; border-radius: 999px; box-shadow: 0 0 14px rgba(250,204,21,.55); animation: blinkglow 1.6s ease-in-out infinite, sparkleshine 3s linear infinite; }
 @keyframes blinkglow { 0%,100% { opacity: 1; transform: scale(1); box-shadow: 0 0 14px rgba(250,204,21,.55); } 50% { opacity: .72; transform: scale(1.06); box-shadow: 0 0 26px rgba(250,204,21,.9); } }
 @keyframes sparkleshine { to { background-position: 200% center; } }
+.nav-sparkle { font-weight: 700; animation: sparkleglow 2.4s ease-in-out infinite; }
+@keyframes sparkleglow { 0%,100% { text-shadow: 0 0 4px rgba(250,204,21,.35); } 50% { text-shadow: 0 0 14px rgba(250,204,21,.85), 0 0 22px rgba(250,204,21,.45); } }
 .book-card { background: linear-gradient(165deg, #1C2947, #121B30 75%); border: 1px solid rgba(250,204,21,.35); border-radius: 20px; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(250,204,21,.12); animation: bookglow 2.4s ease-in-out infinite; }
 @keyframes bookglow { 0%,100% { box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(250,204,21,.12); } 50% { box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 24px rgba(250,204,21,.35); } }
 .book-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
@@ -689,20 +691,20 @@ button.btn { font: inherit; cursor: pointer; }
 </div>
 </header>
 <nav>
-<a href="#buy">Buy Guides</a>
-<a href="#guides">Guides</a>
-<a href="#freechecklist">Free Checklist</a>
-<a href="#book">Klook se Book Karo</a>
-<a href="#tripcom">Trip.com se Book Karo</a>
+<a href="#buy" class="nav-sparkle">Buy Guides</a>
+<a href="#guides" class="nav-sparkle">Guides</a>
+<a href="#freechecklist" class="nav-sparkle">Free Checklist</a>
+<a href="#book" class="nav-sparkle">Klook se Book Karo</a>
+<a href="#tripcom" class="nav-sparkle">Trip.com se Book Karo</a>
 <a href="#book-flights" class="nav-blink">✨ ✈️ Book Your Flights</a>
 <a href="#book-hotels" class="nav-blink">✨ 🏨 Book Hotels</a>
-<a href="#esim">eSIM</a>
-<a href="#updates">Recent Updates</a>
-<a href="#testimonials">Testimonials</a>
-<a href="#contact">Contact Us</a>
-<a href="#app">📱 App</a>
-<a href="#flights">✈️ Flight Tracker</a>
-<a class="nav-buy" href="#buy">📕 Buy Now</a>
+<a href="#esim" class="nav-sparkle">eSIM</a>
+<a href="#updates" class="nav-sparkle">Recent Updates</a>
+<a href="#testimonials" class="nav-sparkle">Testimonials</a>
+<a href="#contact" class="nav-sparkle">Contact Us</a>
+<a href="#app" class="nav-sparkle">📱 App</a>
+<a href="#flights" class="nav-sparkle">✈️ Flight Tracker</a>
+<a class="nav-buy nav-sparkle" href="#buy">📕 Buy Now</a>
 </nav>
 <main>
 <section id="author" class="reveal">
