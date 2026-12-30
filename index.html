@@ -655,6 +655,17 @@ button.btn { font: inherit; cursor: pointer; }
 .book-error { display: none; background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.4); color: #FCA5A5; border-radius: 12px; padding: 10px 14px; font-weight: 700; margin: 14px 0 0; }
 .book-submit { text-align: center; margin-top: 20px; }
 .book-submit .btn { font-size: 1.05rem; padding: 14px 28px; }
+.book-form textarea { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; min-height: 90px; resize: vertical; }
+.book-form textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(250,204,21,.25); }
+.visa-types { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.visa-type { display: inline-flex; flex-direction: column; gap: 2px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; font-weight: 700; background: var(--card); color: var(--text); }
+.visa-type span.en { display: block; font-weight: 400; font-size: .82rem; color: var(--muted); }
+.visa-type input { width: auto; accent-color: #FF9933; }
+.visa-type.selected { border-color: var(--gold); background: rgba(250,204,21,.12); box-shadow: 0 0 0 2px rgba(250,204,21,.25); }
+.visa-form { display: none; }
+.visa-form.active { display: grid; }
+.visa-thanks { background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.45); color: #86EFAC; border-radius: 12px; padding: 14px 16px; font-weight: 700; margin: 18px 0 0; }
+.visa-thanks span.en { display: block; font-weight: 400; font-size: .9rem; }
 </style>
 </head>
 <body>
@@ -698,6 +709,7 @@ button.btn { font: inherit; cursor: pointer; }
 <a href="#tripcom" class="nav-sparkle">Trip.com se Book Karo</a>
 <a href="#book-flights" class="nav-blink">✨ ✈️ Book Your Flights</a>
 <a href="#book-hotels" class="nav-blink">✨ 🏨 Book Hotels</a>
+<a href="#visa-enquiry" class="nav-sparkle">✨ 🛂 Visa Enquiry</a>
 <a href="#esim" class="nav-sparkle">eSIM</a>
 <a href="#updates" class="nav-sparkle">Recent Updates</a>
 <a href="#testimonials" class="nav-sparkle">Testimonials</a>
@@ -1165,6 +1177,189 @@ button.btn { font: inherit; cursor: pointer; }
 <p class="book-note">ℹ️ Hotel payment will be made on Trip.com's official site. Your checkout details won't be saved on our server.</p>
 </div>
 </section>
+<section id="visa-enquiry" class="reveal">
+<h2 class="sec">✨ 🛂 Visa Enquiry — Visa ke liye Enquiry Karo</h2>
+<div class="sec-bar"></div>
+<p class="sec-sub">Hong Kong jaane ke liye PAR ya visit visa chahiye? Pehle apna visa type chuno, phir form bharo — hum email se reply karenge, documents aur fee ke saath. PAR service fee HK$99 hai (payment pehle FPS se, non-refundable). Visit visa ki service fee alag hai — enquiry bhejo, fee email par batayenge.</p>
+<p class="book-note">ℹ️ Sach saaf hai: PAR khud GovHK ki official site par FREE hai — aap khud bhi kar sakte hain. Hum sirf form bharne mein madad karte hain. Immigration Department ne kisi agent ya website ko PAR ke liye authorised nahi kiya hai, aur approval ki koi guarantee nahi hai.</p>
+<div class="book-card">
+<div class="visa-types" role="group" aria-label="Visa type chuno">
+<label class="visa-type selected"><input type="radio" name="visa-type" value="par" checked> PAR — Indian Passport <span class="en">Pre-arrival Registration, 14 din tak ki visit</span></label>
+<label class="visa-type"><input type="radio" name="visa-type" value="visit"> Hong Kong Visit Visa <span class="en">PAR nahi banta, ya 14 din se zyada rukna hai</span></label>
+<label class="visa-type"><input type="radio" name="visa-type" value="other"> Other / Not Sure <span class="en">Kaunsa visa chahiye, samajh nahi aa raha</span></label>
+</div>
+<form id="visa-form-par" class="book-form visa-form active" autocomplete="off">
+<input type="hidden" name="_subject" value="Visa Enquiry — PAR">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<div>
+<label for="vp-name">Poora naam (passport jaisa) <span class="en">Full name exactly as in passport</span></label>
+<input id="vp-name" name="Full name (as in passport)" type="text" placeholder="Jaise passport mein likha hai" required>
+</div>
+<div>
+<label for="vp-email">Email <span class="en">Reply isi email par aayega</span></label>
+<input id="vp-email" name="Email" type="email" placeholder="aapka@email.com" required>
+</div>
+<div>
+<label for="vp-whatsapp">WhatsApp number <span class="en">Optional</span></label>
+<input id="vp-whatsapp" name="WhatsApp number" type="tel" placeholder="+91 ...">
+</div>
+<div>
+<label for="vp-passport">Passport number <span class="en">Exactly as in passport</span></label>
+<input id="vp-passport" name="Passport number" type="text" placeholder="Passport number" required>
+</div>
+<div>
+<label for="vp-dob">Date of birth <span class="en">Passport ke hisaab se</span></label>
+<input id="vp-dob" name="Date of birth" type="date" required>
+</div>
+<div>
+<label for="vp-expiry">Passport expiry date <span class="en">Passport kam se kam 6 mahine valid hona chahiye</span></label>
+<input id="vp-expiry" name="Passport expiry date" type="date" required>
+</div>
+<div>
+<label for="vp-depart">Hong Kong jaane ki tareekh <span class="en">Travel date</span></label>
+<input id="vp-depart" name="Travel date (departure)" type="date" required>
+</div>
+<div>
+<label for="vp-return">Wapsi ki tareekh <span class="en">Return date</span></label>
+<input id="vp-return" name="Return date" type="date" required>
+</div>
+<div>
+<label for="vp-stay">Hong Kong mein kahan rukenge? <span class="en">Hotel / address — place of stay</span></label>
+<input id="vp-stay" name="Place of stay in Hong Kong" type="text" placeholder="Hotel ka naam ya address" required>
+</div>
+<div>
+<label for="vp-purpose">Visit ka purpose <span class="en">Purpose of visit</span></label>
+<select id="vp-purpose" name="Purpose of visit">
+<option value="Tourism" selected>Tourism — ghumne</option>
+<option value="Visiting family or friends">Family / friends se milne</option>
+<option value="Business">Business</option>
+<option value="Transit">Transit — aage jaana hai</option>
+</select>
+</div>
+<div class="full book-submit">
+<button type="submit" class="btn btn-tripcom">📩 Enquiry Bhejo</button>
+</div>
+</form>
+<form id="visa-form-visit" class="book-form visa-form" autocomplete="off">
+<input type="hidden" name="_subject" value="Visa Enquiry — Visit Visa">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<div>
+<label for="vv-name">Poora naam (passport jaisa) <span class="en">Full name exactly as in passport</span></label>
+<input id="vv-name" name="Full name (as in passport)" type="text" placeholder="Jaise passport mein likha hai" required>
+</div>
+<div>
+<label for="vv-email">Email <span class="en">Reply isi email par aayega</span></label>
+<input id="vv-email" name="Email" type="email" placeholder="aapka@email.com" required>
+</div>
+<div>
+<label for="vv-whatsapp">WhatsApp number <span class="en">Optional</span></label>
+<input id="vv-whatsapp" name="WhatsApp number" type="tel" placeholder="+91 ...">
+</div>
+<div>
+<label for="vv-passport">Passport number <span class="en">Exactly as in passport</span></label>
+<input id="vv-passport" name="Passport number" type="text" placeholder="Passport number" required>
+</div>
+<div>
+<label for="vv-dob">Date of birth <span class="en">Passport ke hisaab se</span></label>
+<input id="vv-dob" name="Date of birth" type="date" required>
+</div>
+<div>
+<label for="vv-expiry">Passport expiry date <span class="en">Passport kam se kam 6 mahine valid hona chahiye</span></label>
+<input id="vv-expiry" name="Passport expiry date" type="date" required>
+</div>
+<div>
+<label for="vv-depart">Hong Kong jaane ki tareekh <span class="en">Travel date</span></label>
+<input id="vv-depart" name="Travel date (departure)" type="date" required>
+</div>
+<div>
+<label for="vv-return">Wapsi ki tareekh <span class="en">Return date</span></label>
+<input id="vv-return" name="Return date" type="date" required>
+</div>
+<div>
+<label for="vv-stay">Hong Kong mein kahan rukenge? <span class="en">Hotel / address — place of stay</span></label>
+<input id="vv-stay" name="Place of stay in Hong Kong" type="text" placeholder="Hotel ka naam ya address" required>
+</div>
+<div>
+<label for="vv-purpose">Visit ka purpose <span class="en">Purpose of visit</span></label>
+<select id="vv-purpose" name="Purpose of visit">
+<option value="Tourism" selected>Tourism — ghumne</option>
+<option value="Visiting family or friends">Family / friends se milne</option>
+<option value="Business">Business</option>
+<option value="Study">Study</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<div>
+<label for="vv-employment">Employment status <span class="en">Kaam kya karte hain?</span></label>
+<select id="vv-employment" name="Employment status">
+<option value="Employed" selected>Employed — naukri</option>
+<option value="Self-employed">Self-employed — apna kaam</option>
+<option value="Student">Student</option>
+<option value="Unemployed">Unemployed</option>
+<option value="Retired">Retired</option>
+</select>
+</div>
+<div>
+<label for="vv-income">Monthly income / funds <span class="en">HK$ ya INR mein</span></label>
+<input id="vv-income" name="Monthly income / funds" type="text" placeholder="Jaise HK$20,000 / month" required>
+</div>
+<div class="full">
+<label for="vv-history">Travel history — pichhle 3 saal <span class="en">Kahan-kahan gaye? Desh + saal likho</span></label>
+<textarea id="vv-history" name="Travel history (last 3 years)" rows="3" placeholder="Jaise: Thailand 2024, Singapore 2025" required></textarea>
+</div>
+<div>
+<label for="vv-ticket">Return / onward ticket <span class="en">Wapsi ka ticket</span></label>
+<select id="vv-ticket" name="Return / onward ticket">
+<option value="Booked" selected>Booked — ticket le liya hai</option>
+<option value="Not yet booked">Not yet booked — abhi nahi liya</option>
+</select>
+</div>
+<div>
+<label for="vv-accom">Accommodation proof <span class="en">Rukne ka proof</span></label>
+<select id="vv-accom" name="Accommodation proof">
+<option value="Hotel booked" selected>Hotel booked</option>
+<option value="Staying with family or friends">Family / friends ke paas rukenge</option>
+<option value="Not yet booked">Not yet booked</option>
+</select>
+</div>
+<div class="full">
+<label for="vv-sponsor">Hong Kong mein sponsor? <span class="en">Optional — naam + relation, agar hai to</span></label>
+<input id="vv-sponsor" name="Sponsor details (if any)" type="text" placeholder="Jaise: Rahul Sharma — dost, Hong Kong resident">
+</div>
+<div class="full book-submit">
+<button type="submit" class="btn btn-tripcom">📩 Enquiry Bhejo</button>
+</div>
+</form>
+<form id="visa-form-other" class="book-form visa-form" autocomplete="off">
+<input type="hidden" name="_subject" value="Visa Enquiry — General">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<div>
+<label for="vo-name">Poora naam <span class="en">Full name</span></label>
+<input id="vo-name" name="Full name" type="text" placeholder="Aapka naam" required>
+</div>
+<div>
+<label for="vo-email">Email <span class="en">Reply isi email par aayega</span></label>
+<input id="vo-email" name="Email" type="email" placeholder="aapka@email.com" required>
+</div>
+<div>
+<label for="vo-whatsapp">WhatsApp number <span class="en">Optional</span></label>
+<input id="vo-whatsapp" name="WhatsApp number" type="tel" placeholder="+91 ...">
+</div>
+<div class="full">
+<label for="vo-question">Aapka sawaal <span class="en">Your question</span></label>
+<textarea id="vo-question" name="Question" rows="4" placeholder="Apna sawaal yahan likho — kaunsa visa, kya situation hai..." required></textarea>
+</div>
+<div class="full book-submit">
+<button type="submit" class="btn btn-tripcom">📩 Enquiry Bhejo</button>
+</div>
+</form>
+<p class="book-error" id="visa-error"></p>
+<p class="visa-thanks" id="visa-thanks" hidden>✅ Dhanyavaad! Aapki enquiry mil gayi — hum aapko email se reply karenge. <span class="en">Thank you! We received your enquiry and will reply by email.</span></p>
+</div>
+</section>
 <section id="esim">
 <h2 class="sec">Hong Kong eSIM — Airalo</h2>
 <div class="sec-bar"></div>
@@ -1557,6 +1752,75 @@ button.btn { font: inherit; cursor: pointer; }
       window.open(url, '_blank', 'noopener');
     });
   }
+})();
+</script>
+<script>
+(function () {
+  var FS_URL = 'https://formsubmit.co/ajax/mybuddy-muse0@muse.ai';
+  var radios = document.querySelectorAll('input[name="visa-type"]');
+  var labels = document.querySelectorAll('.visa-type');
+  var forms = {
+    par: document.getElementById('visa-form-par'),
+    visit: document.getElementById('visa-form-visit'),
+    other: document.getElementById('visa-form-other')
+  };
+  var errEl = document.getElementById('visa-error');
+  var thanksEl = document.getElementById('visa-thanks');
+  function todayStr() { var d = new Date(); return d.toISOString().slice(0, 10); }
+  function sixMonthsLater() { var d = new Date(); d.setMonth(d.getMonth() + 6); return d.toISOString().slice(0, 10); }
+  function showError(msg) { errEl.textContent = msg; errEl.style.display = 'block'; }
+  function hideError() { errEl.style.display = 'none'; }
+  function hideThanks() { thanksEl.hidden = true; }
+  function showForm(v) {
+    Object.keys(forms).forEach(function (k) { forms[k].classList.toggle('active', k === v); });
+    labels.forEach(function (l) {
+      var inp = l.querySelector('input[name="visa-type"]');
+      l.classList.toggle('selected', inp && inp.checked);
+    });
+    hideError(); hideThanks();
+  }
+  radios.forEach(function (r) { r.addEventListener('change', function () { showForm(r.value); }); });
+  /* date minimums: travel from today; passport must stay valid 6+ months */
+  ['vp-depart', 'vp-return', 'vv-depart', 'vv-return'].forEach(function (id) {
+    var el = document.getElementById(id); if (el) { el.min = todayStr(); }
+  });
+  Object.keys(forms).forEach(function (k) {
+    var form = forms[k];
+    if (!form) { return; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); hideError(); hideThanks();
+      var exp = form.querySelector('input[name="Passport expiry date"]');
+      if (exp && exp.value && exp.value < sixMonthsLater()) {
+        showError('⚠️ Passport kam se kam 6 mahine valid hona chahiye — PAR ke liye pehle passport renew karwana hoga.');
+        return;
+      }
+      var dep = form.querySelector('input[name="Travel date (departure)"]');
+      var ret = form.querySelector('input[name="Return date"]');
+      if (dep && ret && dep.value && ret.value && ret.value <= dep.value) {
+        showError('⚠️ Wapsi ki tareekh jaane ki tareekh se baad ki honi chahiye.');
+        return;
+      }
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      var old = btn.textContent;
+      btn.textContent = 'Bhej rahe hain…';
+      fetch(FS_URL, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.success === 'true') {
+            form.reset();
+            thanksEl.hidden = false;
+            thanksEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            showError('⚠️ Enquiry nahi bheji ja saki — dobara try karo ya WhatsApp par message karo.');
+          }
+        })
+        .catch(function () {
+          showError('⚠️ Enquiry nahi bheji ja saki — internet check karo ya WhatsApp par message karo.');
+        })
+        .finally(function () { btn.disabled = false; btn.textContent = old; });
+    });
+  });
 })();
 </script>
 </body>
