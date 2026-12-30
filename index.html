@@ -633,6 +633,26 @@ button.btn { font: inherit; cursor: pointer; }
 .flight-bar input { flex: 1; min-width: 180px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; }
 .flight-status { color: var(--muted); font-size: .92rem; margin: 8px 0 0; }
 .plane-marker { background: none; border: none; font-size: 18px; line-height: 1; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+
+/* ---------- Book Your Flights / Book Hotels (blink + glitter tabs) ---------- */
+.nav-blink { color: #1A1200 !important; background: linear-gradient(90deg, #FACC15, #FF9933, #FDE68A, #FF9933, #FACC15); background-size: 200% auto; padding: 6px 14px; border-radius: 999px; box-shadow: 0 0 14px rgba(250,204,21,.55); animation: blinkglow 1.6s ease-in-out infinite, sparkleshine 3s linear infinite; }
+@keyframes blinkglow { 0%,100% { opacity: 1; transform: scale(1); box-shadow: 0 0 14px rgba(250,204,21,.55); } 50% { opacity: .72; transform: scale(1.06); box-shadow: 0 0 26px rgba(250,204,21,.9); } }
+@keyframes sparkleshine { to { background-position: 200% center; } }
+.book-card { background: linear-gradient(165deg, #1C2947, #121B30 75%); border: 1px solid rgba(250,204,21,.35); border-radius: 20px; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(250,204,21,.12); animation: bookglow 2.4s ease-in-out infinite; }
+@keyframes bookglow { 0%,100% { box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(250,204,21,.12); } 50% { box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 24px rgba(250,204,21,.35); } }
+.book-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.book-form label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; color: #FDBA74; }
+.book-form label span.en { display: block; font-weight: 400; font-size: .82rem; color: var(--muted); }
+.book-form input, .book-form select { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; }
+.book-form input:focus, .book-form select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(250,204,21,.25); }
+.book-form .full { grid-column: 1 / -1; }
+.book-trip { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.book-trip label { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text); font-weight: 700; cursor: pointer; }
+.book-trip input { width: auto; accent-color: #FF9933; }
+.book-note { background: rgba(250,204,21,.1); border: 1px solid rgba(250,204,21,.35); color: #FDE68A; border-radius: 12px; padding: 12px 16px; font-weight: 700; font-size: .95rem; margin: 18px 0 0; }
+.book-error { display: none; background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.4); color: #FCA5A5; border-radius: 12px; padding: 10px 14px; font-weight: 700; margin: 14px 0 0; }
+.book-submit { text-align: center; margin-top: 20px; }
+.book-submit .btn { font-size: 1.05rem; padding: 14px 28px; }
 </style>
 </head>
 <body>
@@ -674,6 +694,8 @@ button.btn { font: inherit; cursor: pointer; }
 <a href="#freechecklist">Free Checklist</a>
 <a href="#book">Klook se Book Karo</a>
 <a href="#tripcom">Trip.com se Book Karo</a>
+<a href="#book-flights" class="nav-blink">✨ ✈️ Book Your Flights</a>
+<a href="#book-hotels" class="nav-blink">✨ 🏨 Book Hotels</a>
 <a href="#esim">eSIM</a>
 <a href="#updates">Recent Updates</a>
 <a href="#testimonials">Testimonials</a>
@@ -1014,6 +1036,133 @@ button.btn { font: inherit; cursor: pointer; }
 </div>
 <p class="terms">Note: upar wale links affiliate links hain — in se book karne par humein chhota sa commission milta hai, tumhare liye price wahi rehta hai, koi extra charge nahi lagta.</p>
 </section>
+<section id="book-flights" class="reveal">
+<h2 class="sec">✨ ✈️ Book Your Flights — Flight Book Karo</h2>
+<div class="sec-bar"></div>
+<p class="sec-sub">Neeche apni flight ki details bharo — Trip.com par search pehle se bhara hua khulega, dobara type karne ki zaroorat nahi. Sirf flight chuno aur payment karo.</p>
+<div class="book-card">
+<form id="flight-form" class="book-form" autocomplete="off">
+<div>
+<label for="fl-from">Kahan se? (From) <span class="en">Departure city / airport</span></label>
+<input id="fl-from" list="airport-list" placeholder="Delhi (DEL)" required>
+</div>
+<div>
+<label for="fl-to">Kahan tak? (To) <span class="en">Arrival city / airport</span></label>
+<input id="fl-to" list="airport-list" placeholder="Hong Kong (HKG)" required>
+</div>
+<div>
+<label for="fl-depart">Jaane ki tareekh <span class="en">Departure date</span></label>
+<input id="fl-depart" type="date" required>
+</div>
+<div>
+<label for="fl-return">Wapsi ki tareekh <span class="en">Return date</span></label>
+<input id="fl-return" type="date" required>
+</div>
+<div class="full book-trip">
+<label><input type="radio" name="fl-trip" value="rt" checked> Round-trip (aana-jaana)</label>
+<label><input type="radio" name="fl-trip" value="ow"> One-way (sirf jaana)</label>
+</div>
+<div>
+<label for="fl-adults">Bade <span class="en">Adults (12+ saal)</span></label>
+<input id="fl-adults" type="number" min="1" max="9" value="1" required>
+</div>
+<div>
+<label for="fl-children">Bachche <span class="en">Children (2–11 saal)</span></label>
+<input id="fl-children" type="number" min="0" max="8" value="0" required>
+</div>
+<div>
+<label for="fl-cabin">Cabin class</label>
+<select id="fl-cabin">
+<option value="y" selected>Economy</option>
+<option value="w">Premium Economy</option>
+<option value="j">Business</option>
+<option value="f">First</option>
+</select>
+</div>
+<datalist id="airport-list">
+<option value="Delhi (DEL)"></option>
+<option value="Mumbai (BOM)"></option>
+<option value="Bengaluru (BLR)"></option>
+<option value="Chennai (MAA)"></option>
+<option value="Hyderabad (HYD)"></option>
+<option value="Kolkata (CCU)"></option>
+<option value="Ahmedabad (AMD)"></option>
+<option value="Pune (PNQ)"></option>
+<option value="Kochi (COK)"></option>
+<option value="Goa (GOI)"></option>
+<option value="Hong Kong (HKG)"></option>
+<option value="Singapore (SIN)"></option>
+<option value="Bangkok (BKK)"></option>
+<option value="Dubai (DXB)"></option>
+<option value="Kuala Lumpur (KUL)"></option>
+<option value="London (LHR)"></option>
+<option value="New York (JFK)"></option>
+<option value="Paris (CDG)"></option>
+<option value="Tokyo Haneda (HND)"></option>
+<option value="Tokyo Narita (NRT)"></option>
+<option value="Shanghai Pudong (PVG)"></option>
+<option value="Seoul (ICN)"></option>
+<option value="Sydney (SYD)"></option>
+<option value="Toronto (YYZ)"></option>
+</datalist>
+<p class="book-error full" id="flight-error"></p>
+<div class="full book-submit">
+<button type="submit" class="btn btn-tripcom">🔍 Trip.com par Flights Dekho</button>
+</div>
+</form>
+<p class="book-note">ℹ️ Sach saaf hai: payment Trip.com par hi hota hai — yahan koi card ya payment detail nahi maangi jaati. Tumhari bhari hui details Trip.com par pehle se bhari hui khulengi, dobara type nahi karna. Flight chuno, payment karo — booking tabhi count hogi jab Trip.com par poori ho jaye.</p>
+</div>
+</section>
+<section id="book-hotels" class="reveal">
+<h2 class="sec">✨ 🏨 Book Hotels — Hotel Book Karo</h2>
+<div class="sec-bar"></div>
+<p class="sec-sub">Neeche apne stay ki details bharo — Trip.com par hotel search pehle se bhara hua khulega, dobara type karne ki zaroorat nahi. Sirf hotel chuno aur payment karo.</p>
+<div class="book-card">
+<form id="hotel-form" class="book-form" autocomplete="off">
+<div>
+<label for="ht-city">Sheher <span class="en">Destination city</span></label>
+<select id="ht-city" required>
+<option value="58" data-name="Hong Kong" selected>Hong Kong</option>
+<option value="359" data-name="Bangkok">Bangkok</option>
+<option value="73" data-name="Singapore">Singapore</option>
+<option value="220" data-name="Dubai">Dubai</option>
+<option value="495" data-name="New Delhi">New Delhi</option>
+<option value="724" data-name="Mumbai">Mumbai</option>
+<option value="338" data-name="London">London</option>
+<option value="192" data-name="Paris">Paris</option>
+<option value="228" data-name="Tokyo">Tokyo</option>
+<option value="633" data-name="New York">New York</option>
+<option value="2" data-name="Shanghai">Shanghai</option>
+</select>
+</div>
+<div>
+<label for="ht-checkin">Check-in tareekh <span class="en">Check-in date</span></label>
+<input id="ht-checkin" type="date" required>
+</div>
+<div>
+<label for="ht-checkout">Check-out tareekh <span class="en">Check-out date</span></label>
+<input id="ht-checkout" type="date" required>
+</div>
+<div>
+<label for="ht-rooms">Rooms <span class="en">Kamre</span></label>
+<input id="ht-rooms" type="number" min="1" max="5" value="1" required>
+</div>
+<div>
+<label for="ht-adults">Bade <span class="en">Adults</span></label>
+<input id="ht-adults" type="number" min="1" max="6" value="2" required>
+</div>
+<div>
+<label for="ht-children">Bachche <span class="en">Children</span></label>
+<input id="ht-children" type="number" min="0" max="6" value="0" required>
+</div>
+<p class="book-error full" id="hotel-error"></p>
+<div class="full book-submit">
+<button type="submit" class="btn btn-tripcom">🔍 Trip.com par Hotels Dekho</button>
+</div>
+</form>
+<p class="book-note">ℹ️ Sach saaf hai: payment Trip.com par hi hota hai — yahan koi card ya payment detail nahi maangi jaati. Tumhari bhari hui details (sheher, tareekh, rooms, guests) Trip.com par pehle se bhari hui khulengi, dobara type nahi karna. Hotel chuno, payment karo — booking tabhi count hogi jab Trip.com par poori ho jaye. Bachchon ki umar (ages) is form mein nahi li jaati — Trip.com par check kar lena.</p>
+</div>
+</section>
 <section id="esim">
 <h2 class="sec">Hong Kong eSIM — Airalo</h2>
 <div class="sec-bar"></div>
@@ -1338,6 +1487,73 @@ button.btn { font: inherit; cursor: pointer; }
 
   loadFlights();
   setInterval(function () { if (!document.hidden) { loadFlights(); } }, 15000);
+})();
+</script>
+<script>
+(function () {
+  var AID = '339241610';
+  var AFF = '&Allianceid=' + AID + '&SID=' + AID + '&trip_sub1=';
+  function todayStr() { var d = new Date(); return d.toISOString().slice(0, 10); }
+  function showError(id, msg) { var e = document.getElementById(id); e.textContent = msg; e.style.display = 'block'; }
+  function hideError(id) { var e = document.getElementById(id); e.style.display = 'none'; }
+  function airportCode(v) {
+    v = (v || '').trim();
+    var m = v.match(/\(([A-Za-z]{3})\)/);
+    if (m) { return m[1].toUpperCase(); }
+    if (/^[A-Za-z]{3}$/.test(v)) { return v.toUpperCase(); }
+    return '';
+  }
+  /* --- Flights: form -> Trip.com showfarefirst deep link (details pre-filled) --- */
+  var fForm = document.getElementById('flight-form');
+  if (fForm) {
+    var dep = document.getElementById('fl-depart');
+    var ret = document.getElementById('fl-return');
+    dep.min = todayStr(); ret.min = todayStr();
+    var radios = document.querySelectorAll('input[name="fl-trip"]');
+    function syncTrip() {
+      var ow = document.querySelector('input[name="fl-trip"]:checked').value === 'ow';
+      ret.disabled = ow; ret.required = !ow;
+      if (ow) { ret.value = ''; }
+    }
+    radios.forEach(function (r) { r.addEventListener('change', syncTrip); });
+    fForm.addEventListener('submit', function (e) {
+      e.preventDefault(); hideError('flight-error');
+      var from = airportCode(document.getElementById('fl-from').value);
+      var to = airportCode(document.getElementById('fl-to').value);
+      if (!from || !to) { showError('flight-error', '⚠️ Sheher list se chuno — jaise "Delhi (DEL)" ya "Hong Kong (HKG)".'); return; }
+      if (from === to) { showError('flight-error', '⚠️ From aur To ek hi airport nahi ho sakte.'); return; }
+      var ddate = dep.value, rdate = ret.value;
+      var ow = document.querySelector('input[name="fl-trip"]:checked').value === 'ow';
+      if (!ddate) { showError('flight-error', '⚠️ Jaane ki tareekh chuno.'); return; }
+      if (!ow && (!rdate || rdate <= ddate)) { showError('flight-error', '⚠️ Wapsi ki tareekh jaane ki tareekh se baad ki honi chahiye.'); return; }
+      var adults = parseInt(document.getElementById('fl-adults').value, 10) || 1;
+      var children = parseInt(document.getElementById('fl-children').value, 10) || 0;
+      var cabin = document.getElementById('fl-cabin').value;
+      var url = 'https://www.trip.com/flights/showfarefirst?dcity=' + from + '&acity=' + to + '&ddate=' + ddate + (ow ? '' : '&rdate=' + rdate) + '&triptype=' + (ow ? 'ow' : 'rt') + '&class=' + cabin + '&quantity=' + (adults + children) + '&childqty=' + children + '&babyqty=0&locale=en-HK&curr=HKD' + AFF + '&trip_sub3=D22813161';
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+  /* --- Hotels: form -> Trip.com hotels/list deep link (details pre-filled) --- */
+  var hForm = document.getElementById('hotel-form');
+  if (hForm) {
+    var ci = document.getElementById('ht-checkin');
+    var co = document.getElementById('ht-checkout');
+    ci.min = todayStr(); co.min = todayStr();
+    hForm.addEventListener('submit', function (e) {
+      e.preventDefault(); hideError('hotel-error');
+      var sel = document.getElementById('ht-city');
+      var city = sel.value;
+      var name = sel.options[sel.selectedIndex].getAttribute('data-name');
+      var checkin = ci.value, checkout = co.value;
+      if (!checkin || !checkout || checkout <= checkin) { showError('hotel-error', '⚠️ Check-out tareekh check-in se baad ki honi chahiye.'); return; }
+      var rooms = parseInt(document.getElementById('ht-rooms').value, 10) || 1;
+      var adult = parseInt(document.getElementById('ht-adults').value, 10) || 2;
+      var children = parseInt(document.getElementById('ht-children').value, 10) || 0;
+      var enc = encodeURIComponent(name);
+      var url = 'https://www.trip.com/hotels/list?city=' + city + '&checkin=' + checkin + '&checkout=' + checkout + '&adult=' + adult + '&children=' + children + '&crn=' + rooms + '&curr=HKD&locale=en-HK&display=' + enc + '&optionId=' + city + '&optionType=City&optionName=' + enc + AFF + '&trip_sub3=D22813162';
+      window.open(url, '_blank', 'noopener');
+    });
+  }
 })();
 </script>
 </body>
