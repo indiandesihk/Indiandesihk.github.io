@@ -4862,6 +4862,12 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
     gsap.fromTo(el, { innerText: 0 }, { innerText: to, duration: 1.2, snap: { innerText: 1 }, ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
+  // 4b. Keep ScrollTrigger measurements fresh when the Buy filter / show-all changes which cards are displayed
+  // (applyFilter toggles display:none; without a refresh, newly shown cards keep stale trigger positions)
+  var refreshST = function () { setTimeout(function () { ScrollTrigger.refresh(); }, 60); };
+  var showAllBtn = document.getElementById('buy-show-all');
+  if (showAllBtn) showAllBtn.addEventListener('click', refreshST);
+  document.querySelectorAll('[data-filter]').forEach(function (btn) { btn.addEventListener('click', refreshST); });
   // 4. 3D tilt — desktop only (601px+); phones stay light
   var mm = gsap.matchMedia();
   mm.add('(min-width: 601px)', function () {
