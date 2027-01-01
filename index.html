@@ -3288,6 +3288,7 @@
 }
 html { scroll-behavior: smooth; }
 body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+html, body { overflow-x: clip; } /* keeps a wider-than-screen element from pushing the fixed Language button off-screen; clip (not hidden) keeps position: sticky working */
 a { color: #FDA4AF; }
 img { display: block; max-width: 100%; }
 
@@ -3387,15 +3388,23 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .stats-row .stat small { color: #9FB0C8; }
 .gsap-on #buy .card { transition: none; }
 
+/* ---------- Gallery (Instagram reels) ---------- */
+.gallery-card img { height: auto; aspect-ratio: 4/5; object-position: center 30%; }
+.gallery-thumb { position: relative; display: block; }
+.gallery-play { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(11,15,26,.65); color: #fff; font-size: 1rem; display: flex; align-items: center; justify-content: center; pointer-events: none; border: 2px solid rgba(255,255,255,.85); }
+.gallery-meta { color: var(--muted); font-size: .88rem; margin: 0 0 6px; }
+.gsap-on #gallery .card { transition: none; }
+@media (max-width: 640px) {
+  .gallery-play { width: 34px; height: 34px; font-size: .85rem; top: 8px; right: 8px; }
+  .gallery-meta { font-size: .8rem; }
+}
+
 /* ---------- Google Translate (free widget) — NO top banner; menu opened by the fixed Language button ---------- */
 body { top: 0 !important; } /* Google pushes body down 40px when its banner shows; keep content in place */
 .goog-te-banner-frame { display: none !important; } /* never show the banner that pushes content down */
 #google_translate_element { position: fixed; top: 0; right: 0; z-index: 44; visibility: hidden; pointer-events: none; margin: 0; line-height: 1; } /* hidden anchor: the fixed Language button opens its menu; the menu drops below the button */
-.goog-te-gadget-simple { background: rgba(255,255,255,.07) !important; border: 1px solid var(--line) !important; border-radius: 999px !important; padding: 6px 10px !important; font-size: .85rem !important; }
-.goog-te-gadget-simple .goog-te-menu-value span { color: #E2E8F0 !important; }
 .goog-te-gadget-icon { display: none !important; } /* hide the globe icon to keep the pill compact */
 @media (max-width: 640px) {
-  .goog-te-gadget-simple { padding: 5px 8px !important; font-size: .78rem !important; }
 }
 
 /* Top language strip — marquee + Language button in one row (marquee flexes, button fixed).
@@ -3584,7 +3593,8 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
 @media (max-width: 640px) {
   .nav-toggle { display: inline-block; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 8px; font: inherit; font-weight: 700; cursor: pointer; }
   .nav-brand { display: inline-block; font-weight: 900; color: var(--text); font-size: .92rem; }
-  nav { display: flex; align-items: center; justify-content: space-between; overflow: visible; text-align: left; padding-right: 136px; } /* reserves the fixed Language button's corner */
+  nav { display: flex; align-items: center; justify-content: space-between; overflow: visible; text-align: left; padding-right: 16px; transition: padding-right .3s ease; }
+  body.stuck nav { padding-right: 136px; } /* reserves the fixed Language button's corner, only once the nav sticks */
   .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #0B0F1A; border-bottom: 1px solid var(--line); padding: 8px 16px 14px; flex-direction: column; gap: 2px; z-index: 30; }
   .nav-links.open { display: flex; }
   .nav-links a, .nav-links .nav-link-btn { display: block; margin: 0; padding: 10px 4px; font-size: 1rem; text-align: left; }
@@ -3668,6 +3678,7 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
 <a href="#premium" class="nav-blink">💎 Premium</a>
 <a href="#buy" class="nav-sparkle">Buy Guides</a>
 <a href="#guides" class="nav-sparkle">Guides</a>
+<a href="#gallery" class="nav-sparkle">🖼️ Gallery</a>
 <a href="#freechecklist" class="nav-sparkle">Free Checklist</a>
 <a href="#book" class="nav-sparkle">Klook se Book Karo</a>
 <a href="#tripcom" class="nav-sparkle">Trip.com se Book Karo</a>
@@ -3757,6 +3768,20 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
 </div>
 <p class="buy-more-wrap"><button type="button" class="btn btn-ghost" id="buy-show-all">Sab 32 guides dikhao ▼</button></p>
 <p class="store-link">Saare guides yahan bhi milenge: <a href="https://payhip.com/IndianDesiHk" target="_blank" rel="noopener">payhip.com/IndianDesiHk</a></p>
+</section>
+<section id="gallery" class="reveal">
+<h2 class="sec">Gallery — Instagram Reels</h2>
+<div class="sec-bar"></div>
+<p class="sec-sub">Hamare sabse zyada dekhe gaye Instagram reels — banner par tap karo, asli post khul jayegi. Views 2 Jan 2027 tak ke hain.</p>
+<div class="cards">
+<div class="card gallery-card"><a class="gallery-thumb" href="https://www.instagram.com/reel/Dhp4jSOzfv4/" target="_blank" rel="noopener" aria-label="FREE Drone Show — 5,000 Drones! — Instagram par dekho"><img src="assets/gallery-drone-show-1jan.jpg" alt="Hong Kong drone show — 5,000 drones forming a horse in the night sky" loading="lazy" decoding="async" width="640" height="1137"><span class="gallery-play" aria-hidden="true">▶</span></a><div class="card-body"><h3>FREE Drone Show — 5,000 Drones!</h3><p class="gallery-meta">👁 395 views · ❤️ 6 likes · 1 Jan 2027</p><p class="desc">Hung Hom Waterfront — 5,000 drones, 200 firework drones, bilkul muft!</p><a class="btn btn-buy" href="https://www.instagram.com/reel/Dhp4jSOzfv4/" target="_blank" rel="noopener">▶ Instagram par dekho</a></div></div>
+<div class="card gallery-card"><a class="gallery-thumb" href="https://www.instagram.com/reel/DhYKSw_TTOk/" target="_blank" rel="noopener" aria-label="Waterfall in Hong Kong?! Double Dragon — Instagram par dekho"><img src="assets/gallery-waterfall.jpg" alt="Deepak at Double Dragon Waterfalls in the Hong Kong jungle" loading="lazy" decoding="async" width="640" height="1136"><span class="gallery-play" aria-hidden="true">▶</span></a><div class="card-body"><h3>Waterfall in Hong Kong?! Double Dragon</h3><p class="gallery-meta">👁 239 views · ❤️ 13 likes · 2 reposts</p><p class="desc">Sirf 15 minute walk — Tung Chung Exit B → Bus 3M → waterfall!</p><a class="btn btn-buy" href="https://www.instagram.com/reel/DhYKSw_TTOk/" target="_blank" rel="noopener">▶ Instagram par dekho</a></div></div>
+<div class="card gallery-card"><a class="gallery-thumb" href="https://www.instagram.com/reel/DhYKOEbTqsh/" target="_blank" rel="noopener" aria-label="First Time in Hong Kong? 2 Cheezein Mat Bhoolna! — Instagram par dekho"><img src="assets/gallery-first-time.jpg" alt="Deepak on a neon Hong Kong street at night, MTR sign behind" loading="lazy" decoding="async" width="640" height="1136"><span class="gallery-play" aria-hidden="true">▶</span></a><div class="card-body"><h3>First Time in Hong Kong? 2 Cheezein Mat Bhoolna!</h3><p class="gallery-meta">👁 164 views · ❤️ 9 likes</p><p class="desc">Octopus card + Tsim Sha Tsui mein Indian veg khana, budget mein.</p><a class="btn btn-buy" href="https://www.instagram.com/reel/DhYKOEbTqsh/" target="_blank" rel="noopener">▶ Instagram par dekho</a></div></div>
+<div class="card gallery-card"><a class="gallery-thumb" href="https://www.instagram.com/reel/DhYKY7XvGGM/" target="_blank" rel="noopener" aria-label="Hong Kong's TALLEST Waterfall — 35 Metre! — Instagram par dekho"><img src="assets/gallery-ng-tung-chai.jpg" alt="Deepak at Ng Tung Chai, Hong Kong's tallest waterfall" loading="lazy" decoding="async" width="640" height="1136"><span class="gallery-play" aria-hidden="true">▶</span></a><div class="card-body"><h3>Hong Kong's TALLEST Waterfall — 35 Metre!</h3><p class="gallery-meta">👁 109 views · ❤️ 9 likes · 1 repost</p><p class="desc">Tai Po Market MTR → Bus 64K/65K → 3–4 ghante ka hike.</p><a class="btn btn-buy" href="https://www.instagram.com/reel/DhYKY7XvGGM/" target="_blank" rel="noopener">▶ Instagram par dekho</a></div></div>
+<div class="card gallery-card"><a class="gallery-thumb" href="https://www.instagram.com/reel/DhbrW4pMfqV/" target="_blank" rel="noopener" aria-label="Drone Magic in Hong Kong! — Instagram par dekho"><img src="assets/gallery-drone-magic.jpg" alt="Drone light show flower over Victoria Harbour at night" loading="lazy" decoding="async" width="640" height="1138"><span class="gallery-play" aria-hidden="true">▶</span></a><div class="card-body"><h3>Drone Magic in Hong Kong!</h3><p class="gallery-meta">👁 85 views · ❤️ 2 likes</p><p class="desc">Hung Hom Promenade — nutcracker, Christmas tree aur Santa, Victoria Harbour ke upar, FREE!</p><a class="btn btn-buy" href="https://www.instagram.com/reel/DhbrW4pMfqV/" target="_blank" rel="noopener">▶ Instagram par dekho</a></div></div>
+<div class="card gallery-card"><a class="gallery-thumb" href="https://www.instagram.com/reel/Dhj5Q_xB5ki/" target="_blank" rel="noopener" aria-label="Hong Kong Disneyland Christmas — Instagram par dekho"><img src="assets/gallery-disneyland.jpg" alt="Deepak at Hong Kong Disneyland castle with a Christmas tree" loading="lazy" decoding="async" width="720" height="1280"><span class="gallery-play" aria-hidden="true">▶</span></a><div class="card-body"><h3>Hong Kong Disneyland Christmas</h3><p class="gallery-meta">👁 65 views · ❤️ 4 likes</p><p class="desc">3 January tak — ticket HK$669 se, Wednesday offer HK$535.</p><a class="btn btn-buy" href="https://www.instagram.com/reel/Dhj5Q_xB5ki/" target="_blank" rel="noopener">▶ Instagram par dekho</a></div></div>
+</div>
+<p style="text-align:center;margin-top:18px"><a class="btn btn-buy" href="https://www.instagram.com/indiandesihk" target="_blank" rel="noopener">📸 @indiandesihk par follow karo</a></p>
 </section>
 <section id="courses" class="reveal">
 <h2 class="sec">Courses — Seekho, Step by Step</h2>
@@ -4883,12 +4908,27 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
     gsap.from(el, { y: 24, opacity: 0, duration: 0.45, ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
+  // 2b. Gallery cards — same reveal as Buy cards
+  gsap.utils.toArray('#gallery .card').forEach(function (el) {
+    gsap.from(el, { y: 24, opacity: 0, duration: 0.45, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+  });
   // 3. Counters — numbers count up once in view
   document.querySelectorAll('.stat-num').forEach(function (el) {
     var to = parseInt(el.getAttribute('data-to'), 10);
     gsap.fromTo(el, { innerText: 0 }, { innerText: to, duration: 1.2, snap: { innerText: 1 }, ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
+  // 4a. Mobile nav: reserve the fixed Language button's corner only once the nav sticks,
+  // so there is no big empty gap beside the Menu at the top of the page.
+  (function () {
+    var nav = document.querySelector('nav');
+    if (!nav) return;
+    var onScroll = function () { document.body.classList.toggle('stuck', window.scrollY >= nav.offsetTop); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  })();
   // 4b. Keep ScrollTrigger measurements fresh when the Buy filter / show-all changes which cards are displayed
   // (applyFilter toggles display:none; without a refresh, newly shown cards keep stale trigger positions)
   var refreshST = function () { setTimeout(function () { ScrollTrigger.refresh(); }, 60); };
@@ -4906,7 +4946,7 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
   // 4. 3D tilt — desktop only (601px+); phones stay light
   var mm = gsap.matchMedia();
   mm.add('(min-width: 601px)', function () {
-    document.querySelectorAll('#buy .card').forEach(function (card) {
+    document.querySelectorAll('#buy .card, #gallery .card').forEach(function (card) {
       card.style.transformStyle = 'preserve-3d';
       card.addEventListener('mousemove', function (e) {
         var r = card.getBoundingClientRect();
