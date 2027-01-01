@@ -4907,20 +4907,70 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
   });
 })();
 </script>
-<!-- Google Translate (free) — loads after the page so it never blocks rendering; if Google is unreachable the page stays exactly as-is -->
+<!-- Google Translate (free) — dropdown in nav + auto-translate from the visitor's browser language (no IP lookup, no cost).
+     The visitor's own choice always wins and is remembered in the idk_lang cookie (1 year). -->
 <script>
 function googleTranslateElementInit() {
   try {
     new google.translate.TranslateElement({ pageLanguage: 'hi', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false }, 'google_translate_element');
-  } catch (e) { /* widget unavailable — page stays as-is */ }
+  } catch (e) { /* widget unavailable — page stays as-is */ return; }
+  // Mirror the visitor's dropdown choice into the long-lived idk_lang cookie, so it survives browser restarts.
+  setInterval(function () {
+    try {
+      var m = document.cookie.match(/(?:^|;)\s*googtrans=\/hi\/([^;]+)/);
+      var code = m ? decodeURIComponent(m[1]) : '';
+      if (code === 'hi') code = '';
+      var cur = getIdkLang();
+      if (cur === null) cur = '';
+      if (code !== cur) setIdkLang(code);
+    } catch (e) { /* never break the page for a translation */ }
+  }, 1000);
 }
-window.addEventListener('load', function () {
-  var s = document.createElement('script');
-  s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-  s.async = true;
-  s.onerror = function () { /* offline/blocked — nothing breaks */ };
-  document.body.appendChild(s);
-});
+function getIdkLang() {
+  var m = document.cookie.match(/(?:^|;)\s*idk_lang=([^;]*)/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+function setIdkLang(code) {
+  document.cookie = 'idk_lang=' + encodeURIComponent(code) + '; max-age=31536000; path=/; SameSite=Lax';
+}
+function mapBrowserLang(raw) {
+  var base = (raw || '').split('-')[0];
+  if (!base || base === 'en' || base === 'hi') return null; // site default: English / Roman Hindi
+  if (base === 'zh') return (raw === 'zh-tw' || raw === 'zh-hk' || raw === 'zh-mo') ? 'zh-TW' : 'zh-CN';
+  return base; // the widget ignores codes it does not support
+}
+(function () {
+  try {
+    var saved = getIdkLang();
+    if (saved === null) {
+      // First visit: translate automatically to the visitor's browser language (free signal — no IP lookup).
+      var raw = ((navigator.language || (navigator.languages && navigator.languages[0]) || '') + '').toLowerCase();
+      var code = mapBrowserLang(raw);
+      if (code) {
+        setIdkLang(code);
+        document.cookie = 'googtrans=/hi/' + code + '; path=/;';
+        // Reload once so the widget starts up already translated; guarded so it can never loop.
+        if (getIdkLang() === code && !sessionStorage.getItem('idk_lang_reloaded')) {
+          sessionStorage.setItem('idk_lang_reloaded', '1');
+          location.reload();
+          return;
+        }
+      }
+    } else if (saved) {
+      // Remembered choice: hand it to the widget before it starts.
+      document.cookie = 'googtrans=/hi/' + saved + '; path=/;';
+    }
+    // else: saved === '' means the visitor chose the original language — show it as-is.
+  } catch (e) { /* never break the page for a translation */ }
+  // Load Google's widget after the page, so it never blocks rendering; if Google is unreachable nothing breaks.
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    s.async = true;
+    s.onerror = function () { /* offline/blocked — nothing breaks */ };
+    document.body.appendChild(s);
+  });
+})();
 </script>
 </body>
 </html>
