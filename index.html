@@ -3398,6 +3398,12 @@ body { top: 0 !important; } /* Google pushes body down 40px when its banner show
   #google_translate_element { margin-left: auto; }
   .goog-te-gadget-simple { padding: 5px 8px !important; font-size: .78rem !important; }
 }
+
+/* Language notice — slim bold line at the very top of the page (plain text, so the Translate widget translates it too) */
+.lang-notice { margin: 0; background: linear-gradient(90deg, rgba(255,153,51,.18), rgba(34,211,238,.12)); border-bottom: 1px solid var(--line); color: #FDE68A; font-weight: 800; font-size: .85rem; line-height: 1.4; text-align: center; padding: 7px 16px; }
+@media (max-width: 640px) {
+  .lang-notice { font-size: .8rem; padding: 6px 12px; }
+}
 .store-link { text-align: center; margin-top: 18px; color: var(--muted); }
 .norefund { background: rgba(250,204,21,.1); border: 1px solid rgba(250,204,21,.35); color: #FDE68A; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: .92rem; margin: 0 0 18px; }
 .norefund-small { text-align: center; font-size: .82rem; color: #FDE68A; margin: 8px 0 0; }
@@ -3613,6 +3619,7 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
 </style>
 </head>
 <body>
+<p class="lang-notice">This website can be accessed in your own language preferences</p>
 <section class="update-banner" id="update-banner">
   <button class="ub-close" aria-label="Close banner" onclick="document.getElementById('update-banner').style.display='none'">&times;</button>
   <span class="ub-badge">✨ NEW</span>
