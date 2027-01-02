@@ -3594,7 +3594,7 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
 @media (max-width: 640px) {
   .nav-toggle { display: inline-block; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 8px; font: inherit; font-weight: 700; cursor: pointer; }
   .nav-brand { display: inline-block; font-weight: 900; color: var(--text); font-size: .92rem; }
-  nav { display: flex; align-items: center; justify-content: space-between; overflow: visible; text-align: left; padding-right: 16px; transition: padding-right .3s ease; }
+  nav { display: flex; align-items: center; justify-content: space-between; overflow: visible; text-align: left; padding-right: 16px; } /* NO transition on padding-right: it restarts mid-slide on every stuck toggle and makes the Menu button shake while scrolling */
   body.stuck nav { padding-right: 136px; } /* reserves the fixed Language button's corner, only once the nav sticks */
   .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #0B0F1A; border-bottom: 1px solid var(--line); padding: 8px 16px 100px; flex-direction: column; gap: 2px; z-index: 30; max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); overflow-y: auto; -webkit-overflow-scrolling: touch; } /* scrolls on its own; bottom padding lets the last link clear the fixed bottom bar */
   .nav-links.open { display: flex; }
@@ -4937,7 +4937,20 @@ body.fabs-visible .fab-buy, body.fabs-visible .fab-chat { opacity: 1; pointer-ev
   (function () {
     var nav = document.querySelector('nav');
     if (!nav) return;
-    var onScroll = function () { document.body.classList.toggle('stuck', window.scrollY >= nav.offsetTop); };
+    // The nav's natural offsetTop is the stick point. (offsetTop itself moves once the nav
+    // sticks, so it is measured only while unstuck.) A 24px hysteresis band stops the stuck
+    // class flapping when the scroll rests near the threshold — that flapping, with the old
+    // padding transition, is what made the Menu button shake while scrolling.
+    var stickAt = nav.offsetTop;
+    var onScroll = function () {
+      var y = window.scrollY;
+      if (document.body.classList.contains('stuck')) {
+        if (y < stickAt - 24) { document.body.classList.remove('stuck'); }
+      } else {
+        stickAt = nav.offsetTop;
+        if (y >= stickAt) { document.body.classList.add('stuck'); }
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     onScroll();
